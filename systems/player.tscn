@@ -200,7 +200,6 @@ libraries/ = SubResource("AnimationLibrary_pgbbb")
 position = Vector2(2, -1)
 scale = Vector2(0.08, 0.08)
 sprite_frames = SubResource("SpriteFrames_331ug")
-animation = &"default_right"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1119645042]
 collision_layer = 2

@@ -2,8 +2,8 @@
 
 [ext_resource type="Shader" uid="uid://bk7ur80xs32hg" path="res://shaders/battle.gdshader" id="1_6ke21"]
 [ext_resource type="Script" uid="uid://b0arqqjuglw05" path="res://systems/battle.gd" id="1_dw4jg"]
-[ext_resource type="Texture2D" uid="uid://ckmwf30ob5uxh" path="res://sprites/gui/цирк уехал, а клоуны осталтись.jpg" id="2_rggsl"]
 [ext_resource type="PackedScene" uid="uid://csbbb5gx1eavb" path="res://systems/krutilka_2.tscn" id="3_6t8i5"]
+[ext_resource type="Texture2D" uid="uid://de8tb7c8pkkfb" path="res://sprites/gui/battle_lab_bg.png" id="3_htsfl"]
 [ext_resource type="Texture2D" uid="uid://c4v26u3rudtpv" path="res://sprites/supports/vadim.png" id="4_s5g7e"]
 [ext_resource type="PackedScene" uid="uid://dld3j87y52fut" path="res://systems/krutilka_3.tscn" id="5_0npn6"]
 [ext_resource type="PackedScene" uid="uid://cj4xgg0rs18xi" path="res://systems/hp_bar.tscn" id="5_6t8i5"]
@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://dsxv36pf000c7" path="res://sprites/gui/cancel_h.png" id="18_rggsl"]
 [ext_resource type="Texture2D" uid="uid://c5dwlc5rugols" path="res://sprites/Lin_lin_battle_sprites/idle_2.png" id="19_kyo82"]
 [ext_resource type="Texture2D" uid="uid://jt2vtik25e1f" path="res://sprites/Lin_lin_battle_sprites/idle_3.png" id="20_hjt21"]
+[ext_resource type="Texture2D" uid="uid://dyip8iv4igmdt" path="res://sprites/gui/battle_stuff_lab.png" id="20_htsfl"]
 [ext_resource type="PackedScene" uid="uid://dtb1ls6mwkayj" path="res://systems/hp_bar_enemy.tscn" id="21_dnb8m"]
 [ext_resource type="Texture2D" uid="uid://dyj7j7h50spyp" path="res://sprites/Lin_lin_battle_sprites/idle_4.png" id="21_r75m2"]
 [ext_resource type="AudioStream" uid="uid://b6aqsivgyoqlo" path="res://music/battle_theme.ogg" id="22_fljlq"]
@@ -47,6 +48,8 @@
 [ext_resource type="Texture2D" uid="uid://cy30tamhitnxu" path="res://sprites/gui/frame.png" id="25_nt5qs"]
 [ext_resource type="PackedScene" uid="uid://d2bivo0du1ey8" path="res://systems/krutilka.tscn" id="35_6pxrf"]
 [ext_resource type="Texture2D" uid="uid://y6vs1a6m63fb" path="res://sprites/gui/krutilka/elements.png" id="36_6g7go"]
+[ext_resource type="AudioStream" uid="uid://c4hwsff0m0vay" path="res://sfx/krutilkas_button.ogg" id="42_xfub4"]
+[ext_resource type="AudioStream" uid="uid://cdsit4cnqko15" path="res://sfx/final_chord.ogg" id="43_xfub4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w6haj"]
 shader = ExtResource("1_6ke21")
@@ -73,15 +76,15 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_8qugx")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("12_t6rq4")
 }, {
-"duration": 1.0,
+"duration": 6.0,
 "texture": ExtResource("12_t6rq4")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -96,10 +99,10 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("17_i6nfp")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("17_i6nfp")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"damage",
 "speed": 5.0
 }, {
@@ -120,6 +123,11 @@ animations = [{
 "name": &"idle",
 "speed": 4.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_it1mu"]
+shader = ExtResource("1_6ke21")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xyxtk"]
 animations = [{
@@ -171,11 +179,6 @@ animations = [{
 "name": &"water",
 "speed": 5.0
 }]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_it1mu"]
-shader = ExtResource("1_6ke21")
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-shader_parameter/flash_amount = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4wl1v"]
 animations = [{
@@ -232,53 +235,23 @@ animations = [{
 material = SubResource("ShaderMaterial_w6haj")
 script = ExtResource("1_dw4jg")
 
-[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1967019740]
+[node name="ParallaxLayer_Back" type="Parallax2D" parent="." unique_id=463382339]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasGroup" unique_id=1391961606]
-modulate = Color(0.22094142, 0.22094142, 0.22094142, 1)
-offset_left = -1.0
-offset_top = -619.0
-offset_right = 1923.0
-offset_bottom = 1081.0
-texture = ExtResource("2_rggsl")
+[node name="CanvasGroup" type="CanvasGroup" parent="ParallaxLayer_Back" unique_id=1967019740]
 
-[node name="frame" type="TextureRect" parent="CanvasGroup" unique_id=355716490]
+[node name="background" type="TextureRect" parent="ParallaxLayer_Back/CanvasGroup" unique_id=1391961606]
+offset_left = -67.0
+offset_top = -84.0
+offset_right = 1993.0
+offset_bottom = 1139.0
+texture = ExtResource("3_htsfl")
+
+[node name="frame" type="TextureRect" parent="." unique_id=355716490]
 modulate = Color(0.7, 0.7, 0.7, 1)
+offset_top = -2.0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("25_nt5qs")
-
-[node name="info_all" type="Control" parent="CanvasGroup" unique_id=846704540]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_left = 670.0
-offset_top = 709.0
-offset_right = 1250.0
-offset_bottom = 1124.0
-
-[node name="info_bg" type="Sprite2D" parent="CanvasGroup/info_all" unique_id=485597215]
-position = Vector2(294, 170)
-scale = Vector2(0.50011086, 0.53194886)
-texture = ExtResource("14_pihy1")
-
-[node name="info" type="Label" parent="CanvasGroup/info_all/info_bg" unique_id=1075101286]
-offset_left = -403.53955
-offset_top = -86.72571
-offset_right = 415.92944
-offset_bottom = 171.6814
-theme_override_colors/font_color = Color(0.6666667, 0.58431375, 0.50980395, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 10
-theme_override_constants/shadow_offset_y = 10
-theme_override_constants/outline_size = 30
-theme_override_constants/shadow_outline_size = 10
-theme_override_fonts/font = ExtResource("16_slotg")
-theme_override_font_sizes/font_size = 50
-text = "инфа"
-horizontal_alignment = 1
-autowrap_mode = 2
 
 [node name="Control" type="Control" parent="." unique_id=395939724]
 layout_mode = 3
@@ -291,38 +264,31 @@ offset_bottom = 1075.0
 [node name="player" type="Node2D" parent="Control" unique_id=114588698]
 position = Vector2(-3, 5)
 
-[node name="support" type="Sprite2D" parent="Control/player" unique_id=719946685]
-position = Vector2(300, 619)
+[node name="ParallaxLayer_Mid" type="Parallax2D" parent="Control/player" unique_id=1530676148]
+
+[node name="support" type="Sprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=719946685]
+position = Vector2(343.00003, 703.00006)
 scale = Vector2(0.255, 0.255)
 texture = ExtResource("4_s5g7e")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/player" unique_id=2097518023]
+[node name="player" type="AnimatedSprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=2097518023]
 material = SubResource("ShaderMaterial_sk5d8")
-position = Vector2(628, 454)
+position = Vector2(610, 501)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_f0wcl")
 animation = &"idle"
 offset = Vector2(280, 0)
 
-[node name="HpBar" parent="Control/player" unique_id=1404779165 instance=ExtResource("5_6t8i5")]
-offset_left = 13.999939
-offset_top = 715.0
-offset_right = 13.999939
-offset_bottom = 715.0
-scale = Vector2(0.5, 0.48)
+[node name="pedobear" type="Sprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=107954568]
+material = SubResource("ShaderMaterial_it1mu")
+position = Vector2(1407, 584)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("7_aacmo")
 
-[node name="status_sprite" type="AnimatedSprite2D" parent="Control/player/HpBar" unique_id=481953062]
-position = Vector2(842.0002, 506.25)
-scale = Vector2(1.8, 1.8)
-sprite_frames = SubResource("SpriteFrames_xyxtk")
-animation = &"neutral"
-
-[node name="choice" parent="Control/player" unique_id=362874569 instance=ExtResource("8_lcjiy")]
-offset_left = 601.00006
-offset_top = 706.0
-offset_right = 601.00006
-offset_bottom = 706.0
-scale = Vector2(0.88501996, 0.88501996)
+[node name="sweaty" type="TextureRect" parent="Control/player/ParallaxLayer_Mid" unique_id=1104509]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("20_htsfl")
 
 [node name="Lin_Lin" type="Sprite2D" parent="Control/player" unique_id=549687724]
 visible = false
@@ -346,25 +312,73 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="pedobear" type="Sprite2D" parent="Control/player" unique_id=107954568]
-material = SubResource("ShaderMaterial_it1mu")
-position = Vector2(1374, 440)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("7_aacmo")
+[node name="ParallaxLayer_front" type="Parallax2D" parent="Control/player" unique_id=1136594262]
 
-[node name="turn_counter" parent="Control/player" unique_id=1397050859 instance=ExtResource("8_mhv3b")]
-offset_left = 69.0
-offset_top = 52.00003
-offset_right = 69.0
-offset_bottom = 52.00003
-scale = Vector2(0.475, 0.475)
+[node name="HpBar" parent="Control/player/ParallaxLayer_front" unique_id=1404779165 instance=ExtResource("5_6t8i5")]
+offset_left = 13.999939
+offset_top = 715.0
+offset_right = 13.999939
+offset_bottom = 715.0
+scale = Vector2(0.5, 0.48)
 
-[node name="hp_bar_enemy" parent="Control/player" unique_id=10430258 instance=ExtResource("21_dnb8m")]
+[node name="status_sprite" type="AnimatedSprite2D" parent="Control/player/ParallaxLayer_front/HpBar" unique_id=481953062]
+position = Vector2(842.0002, 506.25)
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_xyxtk")
+animation = &"neutral"
+
+[node name="choice" parent="Control/player/ParallaxLayer_front" unique_id=362874569 instance=ExtResource("8_lcjiy")]
+offset_left = 601.00006
+offset_top = 706.0
+offset_right = 601.00006
+offset_bottom = 706.0
+scale = Vector2(0.88501996, 0.88501996)
+
+[node name="hp_bar_enemy" parent="Control/player/ParallaxLayer_front" unique_id=10430258 instance=ExtResource("21_dnb8m")]
 offset_left = 1320.0
 offset_top = 715.0
 offset_right = 1320.0
 offset_bottom = 715.0
 scale = Vector2(0.5, 0.48)
+
+[node name="info_all" type="Control" parent="Control/player/ParallaxLayer_front" unique_id=846704540]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 670.0
+offset_top = 709.0
+offset_right = 1250.0
+offset_bottom = 1124.0
+
+[node name="info_bg" type="Sprite2D" parent="Control/player/ParallaxLayer_front/info_all" unique_id=485597215]
+position = Vector2(294, 170)
+scale = Vector2(0.50011086, 0.53194886)
+texture = ExtResource("14_pihy1")
+
+[node name="info" type="Label" parent="Control/player/ParallaxLayer_front/info_all/info_bg" unique_id=1075101286]
+offset_left = -403.53955
+offset_top = -86.72571
+offset_right = 415.92944
+offset_bottom = 171.6814
+theme_override_colors/font_color = Color(0.6666667, 0.58431375, 0.50980395, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 30
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("16_slotg")
+theme_override_font_sizes/font_size = 50
+text = "инфа"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="turn_counter" parent="Control/player/ParallaxLayer_front" unique_id=1397050859 instance=ExtResource("8_mhv3b")]
+offset_left = 69.0
+offset_top = 52.00003
+offset_right = 69.0
+offset_bottom = 52.00003
+scale = Vector2(0.475, 0.475)
 
 [node name="Witchcraft_choice" type="Control" parent="." unique_id=1554822219]
 visible = false
@@ -463,6 +477,8 @@ offset_left = 1491.195
 offset_top = -890.02
 offset_right = 1741.195
 offset_bottom = -640.02
+theme_override_sounds/hover_sound = ExtResource("42_xfub4")
+theme_override_sounds/pressed_sound = ExtResource("43_xfub4")
 texture_normal = ExtResource("16_22sa7")
 texture_pressed = ExtResource("17_aacmo")
 texture_hover = ExtResource("18_rggsl")
@@ -546,6 +562,9 @@ position = Vector2(542.2886, 365.17413)
 scale = Vector2(1.135, 1.135)
 sprite_frames = SubResource("SpriteFrames_4wl1v")
 animation = &"neutral"
+
+[node name="BattleCamera" type="Camera2D" parent="." unique_id=323262281]
+position = Vector2(962, 538)
 
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/ready_btn" to="." method="_on_ready_btn_pressed"]
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/cancel_button" to="." method="_on_cancel_button_pressed"]

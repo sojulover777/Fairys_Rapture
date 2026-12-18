@@ -25,17 +25,17 @@ curve = SubResource("Curve_sppat")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xyxtk"]
 particle_flag_disable_z = true
-angle_min = -179.99998
-angle_max = 180.00002
+angle_min = -29.99999
+angle_max = 30.000011
 direction = Vector3(0, -1, 0)
 spread = 30.0
-initial_velocity_min = 400.0
-initial_velocity_max = 800.0
-angular_velocity_min = -180.00002
-angular_velocity_max = 179.99998
+initial_velocity_min = 600.0
+initial_velocity_max = 1000.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
 gravity = Vector3(0, 300, 0)
-tangential_accel_min = -180.0
-tangential_accel_max = 180.0
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = -2.2351742e-06
 damping_min = 30.000002
 damping_max = 60.000004
 scale_curve = SubResource("CurveTexture_lbyew")
@@ -50,5 +50,3 @@ one_shot = true
 speed_scale = 2.0
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_xyxtk")
-
-[node name="Node2D" type="Node2D" parent="." unique_id=1156519458]

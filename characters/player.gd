@@ -12,6 +12,7 @@ var last_direction = "ventri"
 @onready var SFXplayer = $SFXplayer
 
 var footsteps = preload("res://sfx/footstep.ogg")
+var boom = preload("res://sfx/deltarune-explosion.mp3")
 
 func _ready():
 	animated_sprite.frame_changed.connect(_on_animation_frame_changed)

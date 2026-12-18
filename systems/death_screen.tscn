@@ -37,13 +37,14 @@ icon = ExtResource("4_orvy6")
 
 [node name="Label" type="Label" parent="." unique_id=641319690]
 layout_mode = 0
-offset_left = 330.0
-offset_top = 10.0
-offset_right = 1642.0
-offset_bottom = 352.0
+offset_left = 262.0
+offset_top = 19.0
+offset_right = 1697.0
+offset_bottom = 384.0
 theme_override_fonts/font = ExtResource("5_7ahhq")
-theme_override_font_sizes/font_size = 250
-text = "Game over"
+theme_override_font_sizes/font_size = 150
+text = "Лин Лин смертельно
+опиздюлилась..."
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1742565993]
 stream = ExtResource("6_u708n")

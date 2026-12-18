@@ -180,14 +180,21 @@ animations = [{
 "speed": 60.0
 }]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_17dx2"]
+load_path = "res://.godot/imported/010.png-01bc5d8d8097f3e039bfbfcbbd97978f.ctex"
+
 [node name="Blood_impact" type="Node2D" unique_id=1472912945]
 script = ExtResource("1_17dx2")
 
 [node name="ImpactSprite" type="AnimatedSprite2D" parent="." unique_id=621651913]
 scale = Vector2(1.4400003, 1.3600003)
 sprite_frames = SubResource("SpriteFrames_xyxtk")
+frame = 23
+frame_progress = 1.0
 
 [node name="Blood" parent="." unique_id=294210775 instance=ExtResource("3_88rnw")]
 position = Vector2(45, -7)
 rotation = 0.8641577
 scale = Vector2(0.76, 0.67999977)
+amount = 15
+texture = SubResource("CompressedTexture2D_17dx2")

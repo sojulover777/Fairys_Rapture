@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dgpvx7uphxaa2"]
+
+[ext_resource type="Script" uid="uid://cm0ukc5rr3vwk" path="res://systems/mini_games/heart_minigame.gd" id="1_ktd64"]
+[ext_resource type="Texture2D" uid="uid://d4a23v41lo1ym" path="res://systems/mini_games/Без названия 95_202610261908_39176.png" id="2_ecp6e"]
+[ext_resource type="Texture2D" uid="uid://cys1g622nm6ur" path="res://icon.svg" id="3_c2nlg"]
+[ext_resource type="Texture2D" uid="uid://bofpmjitb1oos" path="res://systems/mini_games/Без названия 95_202610261944_13556.png" id="4_4rc5v"]
+[ext_resource type="Texture2D" uid="uid://cdwfmu03hy6ol" path="res://systems/mini_games/Без названия 95_202610261944_21040.png" id="5_sblde"]
+[ext_resource type="Texture2D" uid="uid://dqu7g3ldmi1sv" path="res://systems/mini_games/Без названия 95_202610261944_26461.png" id="6_k03kp"]
+[ext_resource type="Texture2D" uid="uid://bkpjke8la74tl" path="res://systems/mini_games/Без названия 95_202610261944_31854.png" id="7_gre6s"]
+[ext_resource type="AudioStream" uid="uid://dp5pr3sm0kuah" path="res://systems/mini_games/phasmophobia-sound-board-effects-07-sound-effects-heartbeat-stress-ohtstgp_6bNEQ2Ee.mp3" id="8_k03kp"]
+[ext_resource type="AudioStream" uid="uid://6gkrkknqnrb6" path="res://systems/mini_games/short-beep.mp3" id="9_gre6s"]
+[ext_resource type="AudioStream" uid="uid://bd4ap7f5v8iml" path="res://systems/mini_games/01034.mp3" id="10_gre6s"]
+[ext_resource type="Shader" uid="uid://df5rtq4k3wftx" path="res://systems/mini_games/heart_minigame.gdshader" id="11_qgoa4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qgoa4"]
+shader = ExtResource("11_qgoa4")
+shader_parameter/vignette_color = Color(0.5, 0, 0, 1)
+shader_parameter/intensity = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4wl1v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_4rc5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_sblde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_k03kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gre6s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="heart minigame" type="Node2D" unique_id=1781287879]
+script = ExtResource("1_ktd64")
+
+[node name="Label" type="Label" parent="." unique_id=995868102]
+offset_left = 61.0
+offset_top = 109.0
+offset_right = 1031.0
+offset_bottom = 459.0
+
+[node name="heart" type="TextureRect" parent="." unique_id=1605742705]
+custom_minimum_size = Vector2(-1, -1)
+offset_left = 649.0
+offset_top = 58.0
+offset_right = 1149.0
+offset_bottom = 558.0
+pivot_offset = Vector2(250, 250)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.26, 1.26)
+texture = ExtResource("2_ecp6e")
+expand_mode = 1
+
+[node name="hint" type="TextureRect" parent="." unique_id=326438002]
+visible = false
+custom_minimum_size = Vector2(-1, -1)
+offset_left = 347.0
+offset_top = 304.0
+offset_right = 1147.0
+offset_bottom = 404.0
+texture = ExtResource("3_c2nlg")
+expand_mode = 1
+
+[node name="beat" type="AudioStreamPlayer2D" parent="." unique_id=1511668998]
+stream = ExtResource("8_k03kp")
+
+[node name="tick" type="AudioStreamPlayer2D" parent="." unique_id=561087818]
+stream = ExtResource("9_gre6s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1384689421]
+stream = ExtResource("10_gre6s")
+volume_db = -13.684
+autoplay = true
+parameters/looping = true
+
+[node name="RedVignette" type="ColorRect" parent="." unique_id=1808475756]
+material = SubResource("ShaderMaterial_qgoa4")
+offset_left = -17.0
+offset_top = -11.0
+offset_right = 1172.0
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1079283525]
+position = Vector2(575, 324)
+
+[node name="WhiteFlash" type="ColorRect" parent="." unique_id=1926407819]
+offset_left = -13.0
+offset_top = -5.0
+offset_right = 1168.0
+offset_bottom = 659.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1182461374]
+position = Vector2(360, 335)
+scale = Vector2(0.275, 0.275)
+sprite_frames = SubResource("SpriteFrames_4wl1v")

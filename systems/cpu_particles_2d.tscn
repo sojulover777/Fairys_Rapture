@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://drmmbferhw14m"]
+
+[ext_resource type="Texture2D" uid="uid://tuyux0o81hn6" path="res://vfx/blood.png" id="1_it3ii"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qgoa4"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = true
+
+[sub_resource type="Gradient" id="Gradient_uhmfb"]
+offsets = PackedFloat32Array(0, 0.37037036, 0.90123457)
+colors = PackedColorArray(0.7190893, 0.0025390054, 2.8878452e-07, 1, 0.42603463, 0.10656669, 0.10013845, 1, 0.15522745, 0.03822816, 0.020491047, 1)
+
+[node name="Blood" type="CPUParticles2D" unique_id=422897558]
+material = SubResource("CanvasItemMaterial_qgoa4")
+emitting = false
+amount = 100
+texture = ExtResource("1_it3ii")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 0.1
+spread = 30.3
+gravity = Vector2(0, 450)
+initial_velocity_min = 350.0
+initial_velocity_max = 500.0
+linear_accel_max = 19.8
+damping_min = 67.0
+damping_max = 67.0
+angle_min = -25.0
+angle_max = 71.3
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+color_ramp = SubResource("Gradient_uhmfb")
