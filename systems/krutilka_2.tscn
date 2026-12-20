@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dby13xt4rsjoa" path="res://systems/krutilka_2.gd" id="1_mi8k0"]
 [ext_resource type="Texture2D" uid="uid://d2lfwfi3fflbr" path="res://sprites/gui/krutilka/krutilka.png" id="2_vs3oy"]
 [ext_resource type="Texture2D" uid="uid://b5888ic5a1m6w" path="res://sprites/gui/krutilka/chbutton.png" id="3_g14mf"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="3_ppre1"]
 [ext_resource type="Texture2D" uid="uid://dvxnrsgxf6wdg" path="res://sprites/gui/krutilka/chbutton_p.png" id="4_xbagy"]
 [ext_resource type="Texture2D" uid="uid://dkjnqumnnr7ln" path="res://sprites/gui/krutilka/chbutton_h.png" id="5_y56ly"]
 [ext_resource type="Texture2D" uid="uid://diq28mtopb5jn" path="res://sprites/gui/krutilka/bile_ico.png" id="6_qihb6"]
@@ -76,6 +77,7 @@ offset_top = -173.0
 offset_right = -130.0
 offset_bottom = 182.0
 offset_transform_scale = Vector2(2.015, 2.015)
+theme = ExtResource("3_ppre1")
 texture_normal = ExtResource("3_g14mf")
 texture_pressed = ExtResource("4_xbagy")
 texture_hover = ExtResource("5_y56ly")
@@ -89,6 +91,7 @@ offset_top = -169.0
 offset_right = 345.0
 offset_bottom = 186.0
 offset_transform_scale = Vector2(2.015, 2.015)
+theme = ExtResource("3_ppre1")
 texture_normal = ExtResource("3_g14mf")
 texture_pressed = ExtResource("4_xbagy")
 texture_hover = ExtResource("5_y56ly")
@@ -107,7 +110,7 @@ offset_left = -772.0
 offset_top = -41.0
 offset_right = -355.0
 offset_bottom = 94.0
-theme_override_colors/font_color = Color(0.82144225, 0.635762, 0.5370526, 1)
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 32
 theme_override_fonts/font = ExtResource("11_yyvom")

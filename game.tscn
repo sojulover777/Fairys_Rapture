@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cf1sjq62h60w2" path="res://sprites/gui/bg.png" id="6_eow3j"]
 [ext_resource type="PackedScene" uid="uid://x5eyw2tcsehy" path="res://systems/inventory.tscn" id="6_ryrav"]
 [ext_resource type="Texture2D" uid="uid://d4bw5d3vd5ar" path="res://sprites/gui/status_neutral.png" id="8_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://b745g3t3n1q8u" path="res://systems/pause_menu.tscn" id="9_vef74"]
 
 [node name="Node2D" type="Node2D" unique_id=2043350443]
 script = ExtResource("1_fc0e3")
@@ -50,3 +51,11 @@ layout_mode = 0
 position = Vector2(529.8969, 364.9485)
 scale = Vector2(1.135, 1.135)
 texture = ExtResource("8_j5wjh")
+
+[node name="pause_menu" parent="." unique_id=1470966653 instance=ExtResource("9_vef74")]
+visible = false
+offset_left = 963.0
+offset_top = 551.0
+offset_right = 963.0
+offset_bottom = 551.0
+pivot_offset = Vector2(0, 0)

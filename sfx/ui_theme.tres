@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://ckj67pa2sb34k"]
+
+[ext_resource type="AudioStream" uid="uid://c4hwsff0m0vay" path="res://sfx/krutilkas_button.ogg" id="1_gi1j3"]
+[ext_resource type="AudioStream" uid="uid://da5ap31ogd7wf" path="res://sfx/button_pressed.ogg" id="2_yimet"]
+
+[resource]
+Button/sounds/hover_sound = ExtResource("1_gi1j3")
+Button/sounds/pressed_sound = ExtResource("2_yimet")
+TextureButton/sounds/hover_sound = ExtResource("1_gi1j3")
+TextureButton/sounds/pressed_sound = ExtResource("2_yimet")

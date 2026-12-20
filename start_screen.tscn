@@ -18,6 +18,14 @@
 [ext_resource type="Texture2D" uid="uid://hi8llekvb6ts" path="res://sprites/main_menu/exit_h.png" id="13_vda85"]
 [ext_resource type="Texture2D" uid="uid://ult235u5efy2" path="res://sprites/main_menu/border_menu.png" id="14_nquoq"]
 [ext_resource type="AudioStream" uid="uid://c74xidbci51er" path="res://sfx/snow.ogg" id="18_8x8we"]
+[ext_resource type="PackedScene" uid="uid://b745g3t3n1q8u" path="res://systems/pause_menu.tscn" id="19_to8fg"]
+[ext_resource type="PackedScene" uid="uid://dshrqiyev1dfg" path="res://systems/settings_big.tscn" id="20_p6lis"]
+[ext_resource type="Texture2D" uid="uid://kr6porplyi5o" path="res://sprites/gui/new_hp_bg.png" id="21_vda85"]
+[ext_resource type="Theme" uid="uid://dkkfb84dd3y8g" path="res://systems/small_text_theme.tres" id="22_nquoq"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="23_455ai"]
+[ext_resource type="Texture2D" uid="uid://c0vl2t6mcmjuy" path="res://sprites/gui/generic_button.png" id="24_5j00k"]
+[ext_resource type="Texture2D" uid="uid://cmqmu4pjaee0y" path="res://sprites/gui/generic_button_p.png" id="25_ybp1i"]
+[ext_resource type="Texture2D" uid="uid://bvdsrw0abe6g3" path="res://sprites/gui/generic_button_h.png" id="26_57oka"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8x8we"]
 blend_mode = 1
@@ -27,13 +35,13 @@ _limits = [0.0, 0.3, 0.0, 1.0]
 _data = [Vector2(0.045454547, 0.010112375), 0.0, 0.0, 0, 0, Vector2(0.53896105, 0.29662922), -0.3824956, 0.0, 0, 0, Vector2(0.9480519, 0.16853933), -0.9835603, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_yp54a"]
+[sub_resource type="CurveTexture" id="CurveTexture_p6lis"]
 curve = SubResource("Curve_i5u46")
 
 [sub_resource type="Gradient" id="Gradient_owqg3"]
 colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_hnejo"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_iyljw"]
 gradient = SubResource("Gradient_owqg3")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_to8fg"]
@@ -51,8 +59,8 @@ radial_accel_min = -47.920002
 radial_accel_max = 35.42
 scale_min = 0.01
 scale_max = 0.19999999
-color_initial_ramp = SubResource("GradientTexture1D_hnejo")
-alpha_curve = SubResource("CurveTexture_yp54a")
+color_initial_ramp = SubResource("GradientTexture1D_iyljw")
+alpha_curve = SubResource("CurveTexture_p6lis")
 
 [node name="start_screen" type="Node2D" unique_id=1077198508]
 script = ExtResource("1_i5u46")
@@ -155,5 +163,99 @@ stream = ExtResource("18_8x8we")
 autoplay = true
 parameters/looping = true
 
+[node name="pause_menu" parent="." unique_id=2069322852 instance=ExtResource("19_to8fg")]
+visible = false
+offset_left = 963.0
+offset_top = 531.0
+offset_right = 963.0
+offset_bottom = 531.0
+
+[node name="SETTINGS_BIG" parent="." unique_id=1379471043 instance=ExtResource("20_p6lis")]
+visible = false
+
+[node name="warning_body" type="ColorRect" parent="." unique_id=811107375]
+visible = false
+offset_left = -135.0
+offset_top = -117.0
+offset_right = 2062.0
+offset_bottom = 1202.0
+color = Color(0, 0, 0, 0.6784314)
+
+[node name="ACHTUNG" type="TextureRect" parent="warning_body" unique_id=541819804]
+layout_mode = 0
+offset_left = 639.0
+offset_top = 351.0
+offset_right = 1565.0
+offset_bottom = 884.0
+texture = ExtResource("21_vda85")
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG" unique_id=1616796372]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 190.0
+offset_right = 761.0
+offset_bottom = 318.0
+theme = ExtResource("22_nquoq")
+theme_override_font_sizes/font_size = 45
+text = "Вы точно хотите выйти ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG/Label" unique_id=898052975]
+layout_mode = 0
+offset_left = 183.0
+offset_top = -117.0
+offset_right = 410.0
+offset_bottom = -68.0
+theme_override_font_sizes/font_size = 40
+text = "Внимание !"
+
+[node name="YESYESYES" type="TextureButton" parent="warning_body/ACHTUNG" unique_id=670874723]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 361.0
+offset_right = 435.0
+offset_bottom = 423.0
+theme = ExtResource("23_455ai")
+texture_normal = ExtResource("24_5j00k")
+texture_pressed = ExtResource("25_ybp1i")
+texture_hover = ExtResource("26_57oka")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG/YESYESYES" unique_id=1967475324]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 8.0
+offset_right = 162.0
+offset_bottom = 45.0
+theme = ExtResource("22_nquoq")
+text = "Ага"
+
+[node name="NONONO" type="TextureButton" parent="warning_body/ACHTUNG" unique_id=456108453]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 362.0
+offset_right = 785.0
+offset_bottom = 424.0
+theme = ExtResource("23_455ai")
+texture_normal = ExtResource("24_5j00k")
+texture_pressed = ExtResource("25_ybp1i")
+texture_hover = ExtResource("26_57oka")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG/NONONO" unique_id=1562418348]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 8.0
+offset_right = 162.0
+offset_bottom = 45.0
+theme = ExtResource("22_nquoq")
+text = "Не-а"
+
 [connection signal="pressed" from="ParallaxLayer_Front/Lin_Lin_splash_art/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ParallaxLayer_Front/Lin_Lin_splash_art/options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="ParallaxLayer_Front/Lin_Lin_splash_art/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="warning_body/ACHTUNG/YESYESYES" to="." method="_on_yesyesyes_pressed"]
+[connection signal="pressed" from="warning_body/ACHTUNG/NONONO" to="." method="_on_nonono_pressed"]

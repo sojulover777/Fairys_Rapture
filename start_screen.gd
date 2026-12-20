@@ -1,9 +1,11 @@
 extends Node2D
 
-# --- УЗЛЫ ПАРАЛЛАКСА ---
+# --- УЗЛЫ ПАРАЛЛАКСА И МЕНЮ ---
 @onready var parallax_back = $ParallaxLayer_Back
 @onready var parallax_mid = $ParallaxLayer_Mid
 @onready var parallax_front = $ParallaxLayer_Front
+@onready var settings = $SETTINGS_BIG
+@onready var warning = $warning_body
 
 # --- КОНСТАНТЫ ПАРАЛЛАКСА ---
 const PARALLAX_FACTOR_BACK = -60.0
@@ -17,12 +19,13 @@ var parallax_target_mid = Vector2.ZERO
 var parallax_target_front = Vector2.ZERO
 var screen_center = Vector2.ZERO
 
-# --- ПЕРЕМЕННЫЕ АНИМАЦИИ ЗАТЕМНЕНИЯ/ВЫСВЕТЛЕНИЯ ---
+# --- ПЕРЕМЕННЫЕ АНИМАЦИИ ЗАТЕМНЕНИЯ/ВЫСВЕТЛЕНИЯ---
 var fade_overlay: ColorRect
 var is_fading = false
 
 
 func _ready() -> void:
+	CombatState.big_menu_close.connect(_settings_closed)
 	screen_center = get_viewport_rect().size / 2.0
 	if parallax_back: parallax_target_back = parallax_back.position
 	if parallax_mid: parallax_target_mid = parallax_mid.position
@@ -78,7 +81,6 @@ func _process(delta: float) -> void:
 	if parallax_front:
 		parallax_front.position = parallax_front.position.lerp(parallax_target_front, delta * PARALLAX_SMOOTHING)
 
-
 # ============================================================================
 # АНИМАЦИИ ЗАТЕМНЕНИЯ И ВЫСВЕТЛЕНИЯ
 # ============================================================================
@@ -131,10 +133,25 @@ func set_fade_state(is_dark: bool) -> void:
 		fade_overlay.color = Color(0, 0, 0, 0)
 
 
+
 func _on_start_pressed() -> void:
 	await fade_to_dark(2.0)
 	get_tree().change_scene_to_file("res://game.tscn")
 
 func _on_exit_pressed() -> void:
+	CombatState.pop_in(warning)
+
+func _settings_closed() -> void:
+	CombatState.pop_out(settings)
+
+func _on_options_pressed() -> void:
+	CombatState.pop_in(settings)
+
+
+func _on_yesyesyes_pressed() -> void:
 	await fade_to_dark(2.0)
 	get_tree().quit()
+
+
+func _on_nonono_pressed() -> void:
+	CombatState.pop_out(warning)

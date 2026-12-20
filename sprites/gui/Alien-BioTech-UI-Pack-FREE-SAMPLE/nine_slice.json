@@ -1,0 +1,153 @@
+{
+ "note": "Margins are measured on the padded canvas of each PNG (the canvas has 16 px of transparent padding at 2x, 8 px at 1x, kept so focus rings and the pressed shift fit). For a 1x texture use margins_1x. A margin of 0 means: do not split on that axis.",
+ "pieces": {
+  "btn_wide": {
+   "category": "buttons",
+   "stretch": "horizontal",
+   "note": "stretch horizontally only (3-slice); height is fixed",
+   "size_2x": [
+    524,
+    218
+   ],
+   "size_1x": [
+    262,
+    109
+   ],
+   "margins_2x": {
+    "left": 119,
+    "top": 0,
+    "right": 119,
+    "bottom": 0
+   },
+   "margins_1x": {
+    "left": 59,
+    "top": 0,
+    "right": 59,
+    "bottom": 0
+   },
+   "godot_patch_margins_for_1x_texture": [
+    59,
+    0,
+    59,
+    0
+   ],
+   "margins_include_padding": true
+  },
+  "btn_wide_violet": {
+   "category": "buttons",
+   "stretch": "horizontal",
+   "note": "stretch horizontally only (3-slice); height is fixed",
+   "size_2x": [
+    498,
+    218
+   ],
+   "size_1x": [
+    249,
+    109
+   ],
+   "margins_2x": {
+    "left": 119,
+    "top": 0,
+    "right": 119,
+    "bottom": 0
+   },
+   "margins_1x": {
+    "left": 59,
+    "top": 0,
+    "right": 59,
+    "bottom": 0
+   },
+   "godot_patch_margins_for_1x_texture": [
+    59,
+    0,
+    59,
+    0
+   ],
+   "margins_include_padding": true
+  },
+  "btn_round": {
+   "category": "buttons",
+   "stretch": "fixed",
+   "note": "fixed size, scale uniformly",
+   "size_2x": [
+    306,
+    308
+   ],
+   "size_1x": [
+    153,
+    154
+   ]
+  },
+  "btn_square": {
+   "category": "buttons",
+   "stretch": "fixed",
+   "note": "fixed size, scale uniformly",
+   "size_2x": [
+    312,
+    306
+   ],
+   "size_1x": [
+    156,
+    153
+   ]
+  },
+  "checkbox_off": {
+   "category": "controls",
+   "stretch": "fixed",
+   "note": "fixed size, scale uniformly",
+   "size_2x": [
+    214,
+    216
+   ],
+   "size_1x": [
+    107,
+    108
+   ]
+  },
+  "checkbox_on": {
+   "category": "controls",
+   "stretch": "fixed",
+   "note": "fixed size, scale uniformly",
+   "size_2x": [
+    214,
+    216
+   ],
+   "size_1x": [
+    107,
+    108
+   ]
+  },
+  "slot_tile": {
+   "category": "hud",
+   "stretch": "clean",
+   "note": "stretches cleanly at any size (code-built)",
+   "size_2x": [
+    224,
+    224
+   ],
+   "size_1x": [
+    112,
+    112
+   ],
+   "margins_2x": {
+    "left": 60,
+    "top": 60,
+    "right": 60,
+    "bottom": 60
+   },
+   "margins_1x": {
+    "left": 30,
+    "top": 30,
+    "right": 30,
+    "bottom": 30
+   },
+   "godot_patch_margins_for_1x_texture": [
+    30,
+    30,
+    30,
+    30
+   ],
+   "margins_include_padding": true
+  }
+ }
+}

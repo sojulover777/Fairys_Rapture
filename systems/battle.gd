@@ -18,12 +18,14 @@ extends Node2D
 @onready var litteral_inventory = $inventory_control/Inventory
 @onready var status_sprite = $Control/player/ParallaxLayer_front/HpBar/status_sprite
 @onready var status_sprite_inventory = $inventory_control/Inventory/status_sprite_inventory
-@onready var lin_lin = $Control/player/ParallaxLayer_Mid/player
-@onready var enemy_sprite: CanvasItem = $Control/player/ParallaxLayer_Mid/pedobear
+@onready var lin_lin = $Control/player/ParallaxLayer_semiFront/player
+@onready var Maiden = $Control/player/ParallaxLayer_Mid/Maiden
+@onready var enemy_sprite: CanvasItem = $Control/player/ParallaxLayer_semiFront/pedobear
 @onready var battle_camera = $BattleCamera 
 @onready var parallax_back = $ParallaxLayer_Back
 @onready var parallax_mid = $Control/player/ParallaxLayer_Mid 
 @onready var parallax_front = $Control/player/ParallaxLayer_front 
+@onready var parallax_semifront = $Control/player/ParallaxLayer_semiFront
 
 # --- КОНСТАНТЫ И ПЕРЕМЕННЫЕ БОЯ ---
 const HOLD_DURATION = 4.0
@@ -32,6 +34,7 @@ const BASE_PITCH = 1.0
 const MAX_PITCH = 2.0
 const PARALLAX_FACTOR_BACK = -45.0 
 const PARALLAX_FACTOR_MID = -30.0  
+const PARALLAX_FACTOR_SEMIFRONT = -25.0
 const PARALLAX_FACTOR_FRONT = -5.0 
 const PARALLAX_SMOOTHING = 8.0
 
@@ -59,6 +62,7 @@ var random_player_damage = 0
 var parallax_target_back = Vector2.ZERO
 var parallax_target_mid = Vector2.ZERO
 var parallax_target_front = Vector2.ZERO
+var parallax_target_semifront = Vector2.ZERO
 var screen_center = Vector2.ZERO
 
 var player_status = 1
@@ -76,7 +80,6 @@ var death = preload("res://sfx/DEATH.ogg")
 var win = preload("res://sfx/win.ogg")
 var button_pressed = preload("res://sfx/button_pressed.ogg")
 var aegis = preload("res://sfx/aegis.ogg")
-var krutilkas_button = preload("res://sfx/krutilkas_button.ogg")
 var count_down = preload("res://sfx/count_down.ogg")
 var final_chord = preload("res://sfx/final_chord.ogg")
 var no = preload("res://sfx/no.ogg")
@@ -102,6 +105,8 @@ func _ready():
 	CombatState.inventory_closed.connect(_on_inventory_closed)
 	
 	lin_lin.animation_finished.connect(_on_lin_lin_animation_finished)
+	
+	Maiden.play("idle")
 
 	CombatState.load_support("вадим")
 	CombatState.turn_number = 0
@@ -112,6 +117,10 @@ func _ready():
 	info.visible = false
 	is_dead = false
 	is_busy = false
+	# --- НОВАЯ ИНИЦИАТИВА ---
+	CombatState.initiative = CombatState.INITIATIVE_PLAYER
+	CombatState.skip_next_turn = false
+	CombatState.skip_target = -1
 
 	player_status = CombatState.player_element
 	if player_status == 0: player_status = 1
@@ -132,11 +141,13 @@ func _ready():
 	screen_center = get_viewport_rect().size / 2.0
 	if parallax_back: parallax_target_back = parallax_back.position
 	if parallax_mid: parallax_target_mid = parallax_mid.position
+	if parallax_semifront: parallax_target_semifront = parallax_semifront.position
 	if parallax_front: parallax_target_front = parallax_front.position
 	
 	_enemy_ai()
 	_update_label()
 	_update_choice_visibility()
+	_turn_system()
 	print("=== [ХОД ИГРОКА] ===")
 
 
@@ -210,6 +221,10 @@ func _update_mouse_parallax(delta: float):
 		mouse_normalized.x * PARALLAX_FACTOR_MID,
 		mouse_normalized.y * PARALLAX_FACTOR_MID
 	)
+	parallax_target_semifront = Vector2(
+		mouse_normalized.x * PARALLAX_FACTOR_SEMIFRONT,
+		mouse_normalized.y * PARALLAX_FACTOR_SEMIFRONT
+	)
 	parallax_target_front = Vector2(
 		mouse_normalized.x * PARALLAX_FACTOR_FRONT,
 		mouse_normalized.y * PARALLAX_FACTOR_FRONT
@@ -220,6 +235,8 @@ func _update_mouse_parallax(delta: float):
 		parallax_back.position = parallax_back.position.lerp(parallax_target_back, delta * PARALLAX_SMOOTHING)
 	if parallax_mid:
 		parallax_mid.position = parallax_mid.position.lerp(parallax_target_mid, delta * PARALLAX_SMOOTHING)
+	if parallax_semifront:
+		parallax_semifront.position = parallax_semifront.position.lerp(parallax_target_semifront, delta * PARALLAX_SMOOTHING)
 	if parallax_front:
 		parallax_front.position = parallax_front.position.lerp(parallax_target_front, delta * PARALLAX_SMOOTHING)
 
@@ -251,6 +268,22 @@ func _player_damage_math():
 
 	var min_dmg = max(0, round(player_damage) - 10)
 	random_player_damage = round(randi_range(min_dmg, round(player_damage) + 10) * CombatState.stress_damage_mod)
+
+
+# --- ХЕЛПЕРЫ УРОНА (НОВОЕ) ---
+func _roll_crit(damage: float, crit_chance: int) -> Array:
+	"""Применяет крит к уже посчитанному урону. Возвращает [damage, is_crit]."""
+	var is_crit = randi_range(1, 100) <= crit_chance
+	if is_crit:
+		damage = round(damage * randf_range(1.3, 1.7))
+	return [damage, is_crit]
+
+func _apply_elemental_modifier(damage: float, attacker_element: int, defender_element: int) -> float:
+	if defender_element in strong_against.get(attacker_element, []):
+		return round(damage * 1.5)
+	elif defender_element in weak_against.get(attacker_element, []):
+		return round(damage * 0.5)
+	return damage
 
 
 # --- СИГНАЛЫ ---
@@ -294,6 +327,55 @@ func _enemy_ai():
 	else:
 		CombatState.enemy_element = enemy_elements.pick_random()
 	print("[AI] Враг выбрал стихию: ", CombatState.enemy_element)
+
+
+# ============================================================================
+# СИСТЕМА ИНИЦИАТИВЫ (НОВОЕ)
+# ============================================================================
+func _turn_system():
+	# Пропуск хода (стан) для любого участника
+	if CombatState.skip_next_turn and CombatState.skip_target == CombatState.initiative:
+		_handle_skipped_turn()
+		return
+	
+	match CombatState.initiative:
+		CombatState.INITIATIVE_PLAYER:
+			print("=== [ХОД ИГРОКА] ===")
+			CombatState.choise_visibility = false
+			_update_choice_visibility()
+			is_busy = false
+		CombatState.INITIATIVE_SUPPORT:
+			_support_turn()
+		CombatState.INITIATIVE_ENEMY:
+			_enemy_turn()
+
+func _handle_skipped_turn():
+	var skipped = CombatState.skip_target
+	CombatState.skip_next_turn = false
+	CombatState.skip_target = -1
+	
+	match skipped:
+		CombatState.INITIATIVE_PLAYER:
+			print("[DEBUG] Игрок пропускает ход!")
+			CombatState.initiative = CombatState.INITIATIVE_SUPPORT
+			_turn_system()
+		CombatState.INITIATIVE_SUPPORT:
+			print("[DEBUG] Вадим пропускает ход!")
+			CombatState.initiative = CombatState.INITIATIVE_ENEMY
+			_turn_system()
+		CombatState.INITIATIVE_ENEMY:
+			print("[DEBUG] Враг пропускает ход (стан)!")
+			await get_tree().create_timer(1.0).timeout
+			inventory.visible = false
+			is_busy = false
+			CombatState.pop_out(info_all)
+			await get_tree().create_timer(0.1).timeout
+			info.visible = false
+			CombatState.choise_visibility = false
+			_update_choice_visibility()
+			CombatState.mana_player += 5
+			CombatState.initiative = CombatState.INITIATIVE_PLAYER
+			_turn_system()
 
 
 # --- АНИМАЦИИ ---
@@ -398,13 +480,13 @@ func _on_ready_btn_pressed() -> void:
 		CombatState.hp_player = clamp(CombatState.hp_player, 0, CombatState.hp_player_max)
 		print("[DEBUG] Сработал модификатор лечения!")
 
-	var local_crit_chance = randi_range(1, 100)
 	CombatState.pop_in(info_all)
 	await get_tree().create_timer(0.1).timeout
 	info.visible = true
 
-	if local_crit_chance <= CombatState.crit_chance_player:
-		random_player_damage = round(random_player_damage * randf_range(1.3, 1.7))
+	var crit_result = _roll_crit(random_player_damage, CombatState.crit_chance_player)
+	random_player_damage = crit_result[0]
+	if crit_result[1]:
 		info_text.text = "ты опиздюлила (и кританула) врага на " + str(random_player_damage)
 		print("[DEBUG] КРИТ! Урон: ", random_player_damage)
 		shake_camera(15.0, 0.4)
@@ -426,8 +508,9 @@ func _on_ready_btn_pressed() -> void:
 	if CombatState.current_enemy["hp"] <= 0:
 		_enemy_die()
 		return
-
-	_support_turn()
+	
+	CombatState.initiative = CombatState.INITIATIVE_SUPPORT
+	_turn_system()
 
 
 func _normal_attack(normal_damage) -> void:
@@ -445,13 +528,13 @@ func _normal_attack(normal_damage) -> void:
 	player_attack = true
 	_player_animation()
 
-	var local_crit_chance = randi_range(1, 100)
 	CombatState.pop_in(info_all)
 	await get_tree().create_timer(0.1).timeout
 	info.visible = true
 
-	if local_crit_chance <= CombatState.crit_chance_player:
-		random_normal_damage = round(random_normal_damage * randf_range(1.3, 1.7))
+	var crit_result = _roll_crit(random_normal_damage, CombatState.crit_chance_player)
+	random_normal_damage = crit_result[0]
+	if crit_result[1]:
 		info_text.text = "ты скучно опиздюлила (и кританула) врага на " + str(random_normal_damage)
 		print("[DEBUG] Обычная атака (КРИТ). Урон: ", random_normal_damage)
 		shake_camera(15.0, 0.4)
@@ -483,7 +566,8 @@ func _normal_attack(normal_damage) -> void:
 	SFXplayer.play()
 	
 	await get_tree().create_timer(1.5).timeout
-	_support_turn()
+	CombatState.initiative = CombatState.INITIATIVE_SUPPORT
+	_turn_system()
 
 
 func _defense_player(armor) -> void:
@@ -510,7 +594,8 @@ func _defense_player(armor) -> void:
 	print("[DEBUG] Восстановление маны за защиту. Мана: ", CombatState.mana_player)
 
 	await get_tree().create_timer(1.5).timeout
-	_support_turn()
+	CombatState.initiative = CombatState.INITIATIVE_SUPPORT
+	_turn_system()
 
 
 # --- ХОДЫ ИИ ---
@@ -522,7 +607,8 @@ func _support_turn():
 	support["support_stuff"].call()
 
 	if CombatState.current_support.is_empty():
-		_enemy_turn()
+		CombatState.initiative = CombatState.INITIATIVE_ENEMY
+		_turn_system()
 		return
 
 	var support_chance = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].pick_random()
@@ -535,7 +621,8 @@ func _support_turn():
 		info_text.text = str(CombatState.current_support["name"]) + " подумал-подумал и нихуя не сделал"
 		print("[DEBUG] Вадим ничего не сделал (шанс ", support_chance, ")")
 		await get_tree().create_timer(1.0).timeout
-		_enemy_turn()
+		CombatState.initiative = CombatState.INITIATIVE_ENEMY
+		_turn_system()
 
 	elif support_chance >= 5 and support_chance <= 9: 
 		CombatState.current_enemy["hp"] -= support_damage
@@ -551,7 +638,8 @@ func _support_turn():
 		if CombatState.current_enemy["hp"] <= 0:
 			_enemy_die()
 			return
-		_enemy_turn()
+		CombatState.initiative = CombatState.INITIATIVE_ENEMY
+		_turn_system()
 
 	elif support_chance == 10: 
 		var spell_chance = [1, 2].pick_random()
@@ -567,7 +655,8 @@ func _support_turn():
 			flash_sprite(lin_lin, Color.RED)
 			
 		await get_tree().create_timer(1.0).timeout
-		_enemy_turn()
+		CombatState.initiative = CombatState.INITIATIVE_ENEMY
+		_turn_system()
 
 	if CombatState.current_enemy["hp"] <= 0:
 		_enemy_die()
@@ -576,20 +665,8 @@ func _support_turn():
 
 func _enemy_turn():
 	print("\n--- [ХОД ВРАГА] ---")
-	if CombatState.enemy_skip_turn:
-		print("[DEBUG] Враг пропускает ход (стан)!")
-		CombatState.enemy_skip_turn = false
-		await get_tree().create_timer(1.0).timeout
-		inventory.visible = false
-		is_busy = false
-		CombatState.pop_out(info_all)
-		await get_tree().create_timer(0.1).timeout
-		info.visible = false
-		CombatState.choise_visibility = false
-		_update_choice_visibility()
-		CombatState.mana_player += 5 
-		return
-
+	# Стан теперь обрабатывается в _turn_system() / _handle_skipped_turn()
+	
 	if CombatState.debuff_turns <= 0 and randi_range(1, 100) <= 10: 
 		var abilities = CombatState.current_enemy.get("abilities", [])
 		if not abilities.is_empty():
@@ -610,6 +687,7 @@ func _enemy_turn():
 		await get_tree().create_timer(0.1).timeout
 		info.visible = false
 		_update_choice_visibility()
+		CombatState.initiative = CombatState.INITIATIVE_PLAYER
 		return
 
 	_enemy_ai()
@@ -617,14 +695,10 @@ func _enemy_turn():
 	var min_enemy_dmg = max(0, CombatState.current_enemy["attack"] - 10)
 	var enemy_damage = round(randi_range(min_enemy_dmg, CombatState.current_enemy["attack"] + 10) * current_player_defense)
 	
-	if player_status in strong_against.get(CombatState.enemy_element, []):
-		enemy_damage = round(enemy_damage * 1.5) 
-		print("[DEBUG] Враг бьет СИЛЬНО (стихия).")
-	elif player_status in weak_against.get(CombatState.enemy_element, []):
-		enemy_damage = round(enemy_damage * 0.5) 
-		print("[DEBUG] Враг бьет СЛАБО (стихия).")
+	enemy_damage = _apply_elemental_modifier(enemy_damage, CombatState.enemy_element, player_status)
 
-	var local_enemy_crit_chance = randi_range(1, 100)
+	var crit_result = _roll_crit(enemy_damage, CombatState.crit_chance_enemy)
+	enemy_damage = crit_result[0]
 
 	CombatState.hp_player -= enemy_damage
 	CombatState.hp_player = clamp(CombatState.hp_player, 0, CombatState.hp_player_max)
@@ -633,8 +707,7 @@ func _enemy_turn():
 	player_damaged = true
 	_player_animation()
 	
-	if local_enemy_crit_chance <= CombatState.crit_chance_enemy:
-		enemy_damage = round(enemy_damage * randf_range(1.3, 1.7))
+	if crit_result[1]:
 		info_text.text = "враг опиздюлил (и кританул) тебя на " + str(enemy_damage)
 		print("[DEBUG] Враг КРИТАНУЛ! Урон: ", enemy_damage)
 		shake_camera(15.0, 0.4)
@@ -666,7 +739,8 @@ func _enemy_turn():
 	if CombatState.hp_player <= 0:
 		_player_death()
 	else:
-		print("=== [ХОД ИГРОКА] ===")
+		CombatState.initiative = CombatState.INITIATIVE_PLAYER
+		_turn_system()
 
 
 # --- КОНЕЦ БОЯ ---
@@ -708,6 +782,7 @@ func _player_death():
 		await get_tree().create_timer(0.1).timeout
 		info.visible = false
 		_update_choice_visibility()
+		CombatState.initiative = CombatState.INITIATIVE_PLAYER
 		print("=== [ХОД ИГРОКА] (Второй шанс) ===")
 		return
 		
@@ -752,9 +827,7 @@ func _on_witchcraft_pressed():
 
 
 func _on_krutilka_pressed():
-	SFXplayer.stream = krutilkas_button
-	SFXplayer.pitch_scale = randf_range(0.9, 1.1)
-	SFXplayer.play()
+	pass
 
 
 func _exit_battle() -> void:
@@ -775,7 +848,8 @@ func _on_item_used() -> void:
 	player.visible = true
 	is_busy = false
 	inventory.visible = false
-	_support_turn()
+	CombatState.initiative = CombatState.INITIATIVE_SUPPORT
+	_turn_system()
 
 
 func _on_item_pressed() -> void:

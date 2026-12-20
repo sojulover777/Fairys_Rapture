@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3 uid="uid://c263dcreuobjn"]
+
+[ext_resource type="Texture2D" uid="uid://bchuvg6wwfv32" path="res://sprites/gui/slider.png" id="1_84tem"]
+[ext_resource type="Texture2D" uid="uid://w1l6eechjbpr" path="res://sprites/gui/slider_d.png" id="2_maqyi"]
+[ext_resource type="Texture2D" uid="uid://bdsk7u4da14ug" path="res://sprites/gui/slider_h.png" id="3_sq4j4"]
+[ext_resource type="AudioStream" uid="uid://c4hwsff0m0vay" path="res://sfx/krutilkas_button.ogg" id="4_bbjyl"]
+[ext_resource type="AudioStream" uid="uid://b6b4vpvnbnfh3" path="res://sfx/count_down.ogg" id="5_qwe3y"]
+[ext_resource type="AudioStream" uid="uid://0fecinv6tunr" path="res://sfx/no.ogg" id="6_mp0am"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_euodi"]
+color = Color(0.34117648, 0.15686275, 0.15294118, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_tinm0"]
+color = Color(0.5686275, 0.27058825, 0.27058825, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_uvg6f"]
+color = Color(0.12941177, 0.05882353, 0.03137255, 1)
+thickness = 6
+
+[resource]
+HSlider/icons/grabber = ExtResource("1_84tem")
+HSlider/icons/grabber_disabled = ExtResource("2_maqyi")
+HSlider/icons/grabber_highlight = ExtResource("3_sq4j4")
+HSlider/sounds/drag_ended_sound = ExtResource("4_bbjyl")
+HSlider/sounds/drag_started_sound = ExtResource("4_bbjyl")
+HSlider/sounds/focus_sound = ExtResource("5_qwe3y")
+HSlider/sounds/value_change_rejected_sound = ExtResource("6_mp0am")
+HSlider/sounds/value_changed_sound = ExtResource("5_qwe3y")
+HSlider/styles/grabber_area = SubResource("StyleBoxLine_euodi")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxLine_tinm0")
+HSlider/styles/slider = SubResource("StyleBoxLine_uvg6f")

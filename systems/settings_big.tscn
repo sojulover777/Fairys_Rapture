@@ -1,0 +1,327 @@
+[gd_scene format=3 uid="uid://dshrqiyev1dfg"]
+
+[ext_resource type="Texture2D" uid="uid://bjcwmaujasi5d" path="res://sprites/settings_big.png" id="1_w6n0q"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="2_lma3n"]
+[ext_resource type="FontFile" uid="uid://bvkfxbeanp283" path="res://fonts/18365.ttf" id="2_rgw4r"]
+[ext_resource type="Texture2D" uid="uid://c0vl2t6mcmjuy" path="res://sprites/gui/generic_button.png" id="3_yvo61"]
+[ext_resource type="Texture2D" uid="uid://cmqmu4pjaee0y" path="res://sprites/gui/generic_button_p.png" id="4_rgw4r"]
+[ext_resource type="Texture2D" uid="uid://bvdsrw0abe6g3" path="res://sprites/gui/generic_button_h.png" id="5_ba5u4"]
+[ext_resource type="Theme" uid="uid://dkkfb84dd3y8g" path="res://systems/small_text_theme.tres" id="6_vux4b"]
+[ext_resource type="Script" uid="uid://cxl6ahex336am" path="res://systems/close_big_menu.gd" id="7_o286y"]
+[ext_resource type="Script" uid="uid://bl1808emae56l" path="res://systems/main_slider.gd" id="8_ba5u4"]
+[ext_resource type="Theme" uid="uid://c263dcreuobjn" path="res://systems/slider_theme.tres" id="8_vux4b"]
+[ext_resource type="Script" uid="uid://brhs6s0ut2oqm" path="res://systems/music_slider.gd" id="9_8vy5o"]
+[ext_resource type="Script" uid="uid://dj1rhkas1y0me" path="res://systems/sfx_slider.gd" id="10_el30t"]
+[ext_resource type="FontFile" uid="uid://phutmm5jf8rm" path="res://fonts/ClickClack.ttf" id="12_el30t"]
+[ext_resource type="Texture2D" uid="uid://dfrhakq3rb5i6" path="res://sprites/gui/cheked.png" id="12_euodi"]
+[ext_resource type="Texture2D" uid="uid://bo72lmp0epqd" path="res://sprites/gui/unchecked.png" id="13_tinm0"]
+[ext_resource type="AudioStream" uid="uid://c4hwsff0m0vay" path="res://sfx/krutilkas_button.ogg" id="14_6jgcm"]
+[ext_resource type="AudioStream" uid="uid://b6b4vpvnbnfh3" path="res://sfx/count_down.ogg" id="15_o286y"]
+[ext_resource type="Script" uid="uid://dubmovs1cygdl" path="res://systems/check_button.gd" id="15_tinm0"]
+
+[sub_resource type="Theme" id="Theme_8vy5o"]
+CheckButton/icons/checked = ExtResource("12_euodi")
+CheckButton/icons/unchecked = ExtResource("13_tinm0")
+
+[node name="SETTINGS_BIG" type="Control" unique_id=1379471043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1394181242]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_w6n0q")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=143817718]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 116.0
+offset_right = 452.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_rgw4r")
+theme_override_font_sizes/font_size = 65
+text = "Настройки"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close_big_menu" type="TextureButton" parent="." unique_id=994355245]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 861.0
+offset_right = 457.0
+offset_bottom = 946.0
+theme = ExtResource("2_lma3n")
+texture_normal = ExtResource("3_yvo61")
+texture_pressed = ExtResource("4_rgw4r")
+texture_hover = ExtResource("5_ba5u4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("7_o286y")
+
+[node name="Label" type="Label" parent="close_big_menu" unique_id=2110675731]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 17.0
+offset_right = 378.0
+offset_bottom = 57.0
+theme = ExtResource("6_vux4b")
+text = "Закрыть"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1826126356]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 83.0
+offset_right = 508.0
+offset_bottom = 996.0
+color = Color(0.10980392, 0.09411765, 0.09411765, 1)
+
+[node name="buttons_that_do_stuff" type="Control" parent="." unique_id=1996586707]
+anchors_preset = 0
+
+[node name="close_big_menu2" type="TextureButton" parent="buttons_that_do_stuff" unique_id=1212461679]
+visible = false
+layout_mode = 0
+offset_left = 74.0
+offset_top = 240.0
+offset_right = 469.0
+offset_bottom = 319.0
+theme = ExtResource("2_lma3n")
+texture_normal = ExtResource("3_yvo61")
+texture_pressed = ExtResource("4_rgw4r")
+texture_hover = ExtResource("5_ba5u4")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="buttons_that_do_stuff/close_big_menu2" unique_id=1753374465]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 17.0
+offset_right = 378.0
+offset_bottom = 54.0
+theme = ExtResource("6_vux4b")
+text = "Изображение"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close_big_menu3" type="TextureButton" parent="buttons_that_do_stuff" unique_id=1181231185]
+visible = false
+layout_mode = 0
+offset_left = 75.0
+offset_top = 349.0
+offset_right = 470.0
+offset_bottom = 428.0
+theme = ExtResource("2_lma3n")
+texture_normal = ExtResource("3_yvo61")
+texture_pressed = ExtResource("4_rgw4r")
+texture_hover = ExtResource("5_ba5u4")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="buttons_that_do_stuff/close_big_menu3" unique_id=515735622]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 17.0
+offset_right = 378.0
+offset_bottom = 54.0
+theme = ExtResource("6_vux4b")
+text = "Аудио"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close_big_menu4" type="TextureButton" parent="buttons_that_do_stuff" unique_id=2119365340]
+visible = false
+layout_mode = 0
+offset_left = 75.0
+offset_top = 456.0
+offset_right = 470.0
+offset_bottom = 535.0
+theme = ExtResource("2_lma3n")
+texture_normal = ExtResource("3_yvo61")
+texture_pressed = ExtResource("4_rgw4r")
+texture_hover = ExtResource("5_ba5u4")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="buttons_that_do_stuff/close_big_menu4" unique_id=1202877259]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 17.0
+offset_right = 378.0
+offset_bottom = 54.0
+theme = ExtResource("6_vux4b")
+text = "Управление"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=1957056049]
+anchors_preset = 0
+offset_left = 572.0
+offset_top = 237.0
+offset_right = 1849.0
+offset_bottom = 975.0
+
+[node name="audio" type="Control" parent="Control" unique_id=1438639496]
+anchors_preset = 0
+offset_right = 271.0
+offset_bottom = 41.0
+
+[node name="Label" type="Label" parent="Control/audio" unique_id=719991858]
+layout_mode = 0
+offset_left = -15.0
+offset_top = -35.0
+offset_right = 171.0
+offset_bottom = 38.0
+theme = ExtResource("6_vux4b")
+theme_override_fonts/font = ExtResource("2_rgw4r")
+theme_override_font_sizes/font_size = 60
+text = "Аудио:"
+
+[node name="music" type="Label" parent="Control/audio" unique_id=1226413328]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 303.0
+offset_right = 110.0
+offset_bottom = 340.0
+theme = ExtResource("6_vux4b")
+text = "Музыка:"
+
+[node name="music_slider" type="HSlider" parent="Control/audio/music" unique_id=33030850]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 53.0
+offset_right = 641.0
+offset_bottom = 92.0
+theme = ExtResource("8_vux4b")
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("9_8vy5o")
+m_audio_bus_name = "Music"
+
+[node name="Label" type="Label" parent="Control/audio/music/music_slider" unique_id=661882072]
+layout_mode = 0
+offset_left = 589.0
+offset_top = 1.0
+offset_right = 684.0
+offset_bottom = 38.0
+text = "12 %"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sfx" type="Label" parent="Control/audio" unique_id=2073738216]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 197.0
+offset_right = 111.0
+offset_bottom = 234.0
+theme = ExtResource("6_vux4b")
+text = "SFX:"
+
+[node name="sfx_slider" type="HSlider" parent="Control/audio/sfx" unique_id=869955274]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 53.0
+offset_right = 641.0
+offset_bottom = 92.0
+theme = ExtResource("8_vux4b")
+max_value = 1.0
+step = 0.01
+value = 1.0
+ticks_position = 1
+script = ExtResource("10_el30t")
+audio_bus_name = "Gui"
+
+[node name="Label" type="Label" parent="Control/audio/sfx/sfx_slider" unique_id=2130126295]
+layout_mode = 0
+offset_left = 589.0
+offset_top = 1.0
+offset_right = 684.0
+offset_bottom = 38.0
+text = "12 %"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="main" type="Label" parent="Control/audio" unique_id=1296980598]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 95.0
+offset_right = 105.0
+offset_bottom = 132.0
+theme = ExtResource("6_vux4b")
+text = "Общая громкость:"
+
+[node name="main_slider" type="HSlider" parent="Control/audio/main" unique_id=1162225173]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 53.0
+offset_right = 641.0
+offset_bottom = 92.0
+theme = ExtResource("8_vux4b")
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("8_ba5u4")
+audio_bus_name = "Master"
+
+[node name="Label" type="Label" parent="Control/audio/main/main_slider" unique_id=650702705]
+layout_mode = 0
+offset_left = 589.0
+offset_top = 1.0
+offset_right = 684.0
+offset_bottom = 38.0
+text = "12 %"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="video" type="Control" parent="Control" unique_id=1249255931]
+anchors_preset = 0
+offset_left = -17.0
+offset_top = 447.0
+offset_right = 23.0
+offset_bottom = 485.0
+
+[node name="Label" type="Label" parent="Control/video" unique_id=224436183]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("6_vux4b")
+theme_override_fonts/font = ExtResource("2_rgw4r")
+theme_override_font_sizes/font_size = 60
+text = "Изображение:"
+
+[node name="CheckButton" type="CheckButton" parent="Control/video/Label" unique_id=717445419]
+layout_mode = 0
+offset_top = 114.0
+offset_right = 428.0
+offset_bottom = 163.0
+theme = SubResource("Theme_8vy5o")
+theme_override_sounds/hover_sound = ExtResource("14_6jgcm")
+theme_override_sounds/pressed_sound = ExtResource("15_o286y")
+theme_override_sounds/pressed_disabled_sound = ExtResource("15_o286y")
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_focus_color = Color(0.4509804, 0.30588236, 0.22352941, 1)
+theme_override_colors/font_pressed_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_hover_color = Color(0.4509804, 0.30588236, 0.22352941, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("12_el30t")
+theme_override_font_sizes/font_size = 30
+text = "Полноэкранный режим"
+script = ExtResource("15_tinm0")
+
+[connection signal="pressed" from="close_big_menu" to="close_big_menu" method="_on_pressed"]
+[connection signal="value_changed" from="Control/audio/music/music_slider" to="Control/audio/music/music_slider" method="_on_value_changed"]
+[connection signal="value_changed" from="Control/audio/sfx/sfx_slider" to="Control/audio/sfx/sfx_slider" method="_on_value_changed"]
+[connection signal="value_changed" from="Control/audio/main/main_slider" to="Control/audio/main/main_slider" method="_on_value_changed"]
+[connection signal="toggled" from="Control/video/Label/CheckButton" to="Control/video/Label/CheckButton" method="_on_toggled"]

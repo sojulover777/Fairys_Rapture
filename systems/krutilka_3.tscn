@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgwjf1nbo8eoj" path="res://systems/krutilka_3.gd" id="1_0t622"]
 [ext_resource type="Texture2D" uid="uid://d2lfwfi3fflbr" path="res://sprites/gui/krutilka/krutilka.png" id="2_mwxdj"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="3_3jebi"]
 [ext_resource type="Texture2D" uid="uid://b5888ic5a1m6w" path="res://sprites/gui/krutilka/chbutton.png" id="3_fyqmi"]
 [ext_resource type="Texture2D" uid="uid://dvxnrsgxf6wdg" path="res://sprites/gui/krutilka/chbutton_p.png" id="4_k3a7u"]
 [ext_resource type="Texture2D" uid="uid://dkjnqumnnr7ln" path="res://sprites/gui/krutilka/chbutton_h.png" id="5_tc65h"]
@@ -76,6 +77,7 @@ offset_top = -173.0
 offset_right = -130.0
 offset_bottom = 182.0
 offset_transform_scale = Vector2(2.015, 2.015)
+theme = ExtResource("3_3jebi")
 texture_normal = ExtResource("3_fyqmi")
 texture_pressed = ExtResource("4_k3a7u")
 texture_hover = ExtResource("5_tc65h")
@@ -89,6 +91,7 @@ offset_top = -169.0
 offset_right = 345.0
 offset_bottom = 186.0
 offset_transform_scale = Vector2(2.015, 2.015)
+theme = ExtResource("3_3jebi")
 texture_normal = ExtResource("3_fyqmi")
 texture_pressed = ExtResource("4_k3a7u")
 texture_hover = ExtResource("5_tc65h")

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b745g3t3n1q8u"]
+
+[ext_resource type="PackedScene" uid="uid://cef2hthmvrkj2" path="res://systems/settings_small.tscn" id="1_lyqnl"]
+[ext_resource type="Script" uid="uid://qjcsdjxk0w02" path="res://systems/pause_menu.gd" id="1_xkxw0"]
+[ext_resource type="PackedScene" uid="uid://dshrqiyev1dfg" path="res://systems/settings_big.tscn" id="2_xkxw0"]
+
+[node name="pause_menu" type="Control" unique_id=2069322852]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1920.0
+offset_bottom = -1080.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(957, 549)
+script = ExtResource("1_xkxw0")
+
+[node name="settings_small_body" type="Node2D" parent="." unique_id=614731830]
+position = Vector2(-962, -542)
+
+[node name="ColorRect" type="ColorRect" parent="settings_small_body" unique_id=445942153]
+modulate = Color(1, 1, 1, 0.5882353)
+offset_left = -268.0
+offset_top = -294.0
+offset_right = 2162.0
+offset_bottom = 1364.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="settings_small" parent="settings_small_body" unique_id=1245901257 instance=ExtResource("1_lyqnl")]
+offset_left = 640.0
+offset_top = 49.999996
+offset_right = 640.0
+offset_bottom = 49.999996
+scale = Vector2(0.875, 0.875)
+metadata/_edit_use_anchors_ = true
+
+[node name="SETTINGS_BIG_BODY" type="Node2D" parent="." unique_id=945554564]
+
+[node name="SETTINGS_BIG" parent="SETTINGS_BIG_BODY" unique_id=1379471043 instance=ExtResource("2_xkxw0")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -963.0
+offset_top = -551.0
+offset_right = -963.0
+offset_bottom = -551.0
+grow_horizontal = 1
+grow_vertical = 1
+pivot_offset = Vector2(962, 551)

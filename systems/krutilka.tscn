@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cqs661xdmv80c" path="res://sprites/gui/krutilka/ball_1.png" id="7_8v8nt"]
 [ext_resource type="Texture2D" uid="uid://u0nnxv6hkbvg" path="res://sprites/gui/krutilka/bullet_1.png" id="8_f82uf"]
 [ext_resource type="Texture2D" uid="uid://cjs88m0yjwlpn" path="res://sprites/gui/krutilka/slice_1.png" id="9_8m5wp"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="9_pcj43"]
 [ext_resource type="FontFile" uid="uid://bvkfxbeanp283" path="res://fonts/18365.ttf" id="10_8v8nt"]
 [ext_resource type="FontFile" uid="uid://phutmm5jf8rm" path="res://fonts/ClickClack.ttf" id="11_f82uf"]
 
@@ -107,6 +108,7 @@ offset_left = 467.0
 offset_top = 24.0
 offset_right = 688.0
 offset_bottom = 379.0
+theme = ExtResource("9_pcj43")
 texture_normal = ExtResource("3_ctckd")
 texture_pressed = ExtResource("4_cv6n6")
 texture_hover = ExtResource("5_mmpjy")
@@ -119,6 +121,7 @@ offset_left = 944.0
 offset_top = 24.000015
 offset_right = 1165.0
 offset_bottom = 379.0
+theme = ExtResource("9_pcj43")
 texture_normal = ExtResource("3_ctckd")
 texture_pressed = ExtResource("4_cv6n6")
 texture_hover = ExtResource("5_mmpjy")

@@ -1,0 +1,16 @@
+Alien Bio-Tech UI Pack: License (StationSupply)
+
+You may:
+- Use these assets, as-is or modified (recoloured, resized, re-exported), in games, apps, websites and other products you make, including commercial ones, any number of projects, and ship them inside those products.
+- Use them in client work, provided the client receives them only as part of the finished product.
+- Credit is appreciated but not required.
+
+You may not:
+- Resell, sublicense, share, upload or otherwise redistribute the assets themselves, in original or modified form, as a standalone asset pack, UI kit, template, or in any product whose main value is the assets (including open-source repositories that contain the raw files).
+- Use the assets to train machine-learning models.
+
+Ownership stays with StationSupply. The assets are provided "as is" without warranty of any kind; StationSupply is not liable for any damages arising from their use.
+
+AI disclosure: the artwork was made with AI image generation and finished (cut, repaired, recoloured, states and screens) with code. The demo code was written with an AI assistant.
+
+Third-party font: the Godot demo (GodotDemo/fonts/) and the example screens use the font Space Grotesk by The Space Grotesk Project Authors, under the SIL Open Font License 1.1 (GodotDemo/fonts/OFL-SpaceGrotesk.txt). The font keeps its own licence and is not covered by the restrictions above. The PNG files of the pack contain no text and no font.

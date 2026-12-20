@@ -12,10 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://cj4xgg0rs18xi" path="res://systems/hp_bar.tscn" id="8_ormsd"]
 [ext_resource type="Texture2D" uid="uid://vd7ujurqkqx1" path="res://sprites/gui/status_inventory.png" id="10_4epum"]
 [ext_resource type="Texture2D" uid="uid://ckpr5eydk6w66" path="res://sprites/gui/cancel_inventory.png" id="11_kucie"]
-[ext_resource type="AudioStream" uid="uid://c4hwsff0m0vay" path="res://sfx/krutilkas_button.ogg" id="11_yvn3q"]
 [ext_resource type="Texture2D" uid="uid://vw6j2iydyw8w" path="res://sprites/gui/use_inventory.png" id="12_8xn2g"]
 [ext_resource type="Texture2D" uid="uid://c6hn7wb3533b8" path="res://sprites/gui/cancel_inventory_prsd.png" id="12_b541n"]
-[ext_resource type="AudioStream" uid="uid://cdsit4cnqko15" path="res://sfx/final_chord.ogg" id="13_dyor5"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="12_yvn3q"]
 [ext_resource type="Texture2D" uid="uid://dal08h4mxxg3o" path="res://sprites/gui/cancel_inventory_h.png" id="13_n787p"]
 [ext_resource type="Texture2D" uid="uid://b0733s6nwfo4" path="res://sprites/gui/use_inventory_prsd.png" id="15_6a2vb"]
 [ext_resource type="Texture2D" uid="uid://o5oerbl6qny4" path="res://sprites/gui/use_inventory_h.png" id="16_t4mou"]
@@ -185,8 +184,7 @@ offset_left = 1391.0
 offset_top = 833.0
 offset_right = 1508.0
 offset_bottom = 902.0
-theme_override_sounds/hover_sound = ExtResource("11_yvn3q")
-theme_override_sounds/pressed_sound = ExtResource("13_dyor5")
+theme = ExtResource("12_yvn3q")
 texture_normal = ExtResource("11_kucie")
 texture_pressed = ExtResource("12_b541n")
 texture_hover = ExtResource("13_n787p")
@@ -198,8 +196,7 @@ offset_top = 829.00006
 offset_right = 1312.0
 offset_bottom = 899.00006
 rotation = -0.008726646
-theme_override_sounds/hover_sound = ExtResource("11_yvn3q")
-theme_override_sounds/pressed_sound = ExtResource("13_dyor5")
+theme = ExtResource("12_yvn3q")
 texture_normal = ExtResource("12_8xn2g")
 texture_pressed = ExtResource("15_6a2vb")
 texture_hover = ExtResource("16_t4mou")

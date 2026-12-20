@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c4v26u3rudtpv" path="res://sprites/supports/vadim.png" id="4_s5g7e"]
 [ext_resource type="PackedScene" uid="uid://dld3j87y52fut" path="res://systems/krutilka_3.tscn" id="5_0npn6"]
 [ext_resource type="PackedScene" uid="uid://cj4xgg0rs18xi" path="res://systems/hp_bar.tscn" id="5_6t8i5"]
+[ext_resource type="Shader" uid="uid://chk4nflnmdqne" path="res://sprites/supports/sprites_shader.gdshader" id="5_hjt21"]
 [ext_resource type="Texture2D" uid="uid://dtbvwo612cn0o" path="res://sprites/LinLin_Fight.png" id="6_dw4jg"]
 [ext_resource type="Texture2D" uid="uid://ce0ff0c8b0l41" path="res://sprites/gui/Hp_bg.png" id="6_pihy1"]
 [ext_resource type="Texture2D" uid="uid://b1om45a3duvtd" path="res://sprites/enemies/pedotrump.png" id="7_aacmo"]
@@ -29,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://c0xsneke5j36v" path="res://sprites/Lin_lin_battle_sprites/attack_6.png" id="12_t6rq4"]
 [ext_resource type="Texture2D" uid="uid://c72ghwkye18c6" path="res://sprites/gui/status_water.png" id="13_2n6th"]
 [ext_resource type="Texture2D" uid="uid://xth5tib7t37g" path="res://sprites/Lin_lin_battle_sprites/damage_1.png" id="13_2s467"]
+[ext_resource type="Texture2D" uid="uid://tuyux0o81hn6" path="res://vfx/blood.png" id="13_i6nfp"]
 [ext_resource type="Texture2D" uid="uid://cfh4lmsqs4hrr" path="res://sprites/Lin_lin_battle_sprites/damage_3.png" id="14_3uyv6"]
 [ext_resource type="Texture2D" uid="uid://qyvb6ropvkfo" path="res://sprites/gui/krutilka/liltextbox.png" id="14_pihy1"]
 [ext_resource type="Texture2D" uid="uid://ctxys0aetl6rj" path="res://sprites/Lin_lin_battle_sprites/damage_4.png" id="15_ba8eb"]
@@ -43,18 +45,57 @@
 [ext_resource type="Texture2D" uid="uid://dyip8iv4igmdt" path="res://sprites/gui/battle_stuff_lab.png" id="20_htsfl"]
 [ext_resource type="PackedScene" uid="uid://dtb1ls6mwkayj" path="res://systems/hp_bar_enemy.tscn" id="21_dnb8m"]
 [ext_resource type="Texture2D" uid="uid://dyj7j7h50spyp" path="res://sprites/Lin_lin_battle_sprites/idle_4.png" id="21_r75m2"]
+[ext_resource type="Texture2D" uid="uid://bt568caekee6m" path="res://sprites/supports/Maiden_idle_1.png" id="22_ba8eb"]
 [ext_resource type="AudioStream" uid="uid://b6aqsivgyoqlo" path="res://music/battle_theme.ogg" id="22_fljlq"]
+[ext_resource type="Texture2D" uid="uid://bes06ayohdf6q" path="res://sprites/gui/dark_stuff_bg.png" id="23_htsfl"]
+[ext_resource type="Texture2D" uid="uid://cyop8seriflh0" path="res://sprites/supports/Maiden_idle_2.png" id="23_k7mox"]
+[ext_resource type="Texture2D" uid="uid://dhdqasisynuck" path="res://sprites/supports/Maiden_idle_3.png" id="24_i6nfp"]
 [ext_resource type="PackedScene" uid="uid://x5eyw2tcsehy" path="res://systems/inventory.tscn" id="24_j128n"]
+[ext_resource type="Texture2D" uid="uid://c340g21odv5jl" path="res://sprites/supports/Maiden_idle_4.png" id="25_5mwb3"]
 [ext_resource type="Texture2D" uid="uid://cy30tamhitnxu" path="res://sprites/gui/frame.png" id="25_nt5qs"]
+[ext_resource type="Shader" uid="uid://dhwdko7ss0x4v" path="res://systems/fog.gdshader" id="27_kyo82"]
+[ext_resource type="Texture2D" uid="uid://032mc6jabgae" path="res://sprites/medical_tray.png" id="28_eitkc"]
+[ext_resource type="Shader" uid="uid://b0k12p3qjiatf" path="res://sprites/supports/lamp.gdshader" id="28_r75m2"]
+[ext_resource type="Texture2D" uid="uid://c0l8r1omxa84e" path="res://sprites/kapelnica.png" id="29_agufw"]
 [ext_resource type="PackedScene" uid="uid://d2bivo0du1ey8" path="res://systems/krutilka.tscn" id="35_6pxrf"]
-[ext_resource type="Texture2D" uid="uid://y6vs1a6m63fb" path="res://sprites/gui/krutilka/elements.png" id="36_6g7go"]
-[ext_resource type="AudioStream" uid="uid://c4hwsff0m0vay" path="res://sfx/krutilkas_button.ogg" id="42_xfub4"]
-[ext_resource type="AudioStream" uid="uid://cdsit4cnqko15" path="res://sfx/final_chord.ogg" id="43_xfub4"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="43_xfub4"]
+[ext_resource type="Texture2D" uid="uid://c52i7hvofm4qr" path="res://sprites/gui/funny_star.png" id="47_eitkc"]
+[ext_resource type="PackedScene" uid="uid://b745g3t3n1q8u" path="res://systems/pause_menu.tscn" id="51_8qugx"]
+[ext_resource type="Shader" uid="uid://3gxa212y6nq6" path="res://systems/pulsationes.gdshader" id="54_k7mox"]
+[ext_resource type="Shader" uid="uid://dgwthcxteqx8q" path="res://systems/vignette.gdshader" id="58_5mwb3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w6haj"]
 shader = ExtResource("1_6ke21")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kyo82"]
+shader = ExtResource("5_hjt21")
+shader_parameter/specular_color = Color(0.5764706, 0.3137255, 0.38039216, 1)
+shader_parameter/specular_power = 13.0
+shader_parameter/specular_strength = 0.7
+shader_parameter/moisture = 0.7
+shader_parameter/light_dir = Vector2(-0.4, -0.6)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kyo82"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_ba8eb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_k7mox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_i6nfp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_5mwb3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sk5d8"]
 shader = ExtResource("1_6ke21")
@@ -124,10 +165,61 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5mwb3"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_kyo82"]
+_limits = [0.0, 0.3, 0.0, 1.0]
+_data = [Vector2(0.045454547, 0.010112375), 0.0, 0.0, 0, 0, Vector2(0.53896105, 0.29662922), -0.3824956, 0.0, 0, 0, Vector2(0.9480519, 0.16853933), -0.9835603, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yp54a"]
+curve = SubResource("Curve_kyo82")
+
+[sub_resource type="Gradient" id="Gradient_hjt21"]
+colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hnejo"]
+gradient = SubResource("Gradient_hjt21")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r75m2"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -500, 0)
+emission_shape = 3
+emission_box_extents = Vector3(1100, 1, 1)
+spread = 60.0
+angular_velocity_min = -202.50002
+angular_velocity_max = 179.99998
+gravity = Vector3(-800, -2500, 0)
+linear_accel_min = -62.5
+linear_accel_max = 37.499996
+radial_accel_min = -47.920002
+radial_accel_max = 35.42
+scale_min = 0.02
+scale_max = 0.049999997
+color_initial_ramp = SubResource("GradientTexture1D_hnejo")
+alpha_curve = SubResource("CurveTexture_yp54a")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_it1mu"]
 shader = ExtResource("1_6ke21")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5mwb3"]
+shader = ExtResource("28_r75m2")
+shader_parameter/speed = 0.0
+shader_parameter/scale = 1.8
+shader_parameter/opacity = 0.4
+shader_parameter/flicker_speed = 0.5
+shader_parameter/flicker_intensity = 2.0
+shader_parameter/sway_amount = 0.05
+shader_parameter/sway_speed = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hjt21"]
+shader = ExtResource("27_kyo82")
+shader_parameter/speed = 0.5
+shader_parameter/scale = 0.2
+shader_parameter/opacity = 0.6
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xyxtk"]
 animations = [{
@@ -231,6 +323,17 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ba8eb"]
+shader = ExtResource("54_k7mox")
+shader_parameter/pulse_speed = 2.0
+shader_parameter/pulse_intensity = 0.025
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i6nfp"]
+shader = ExtResource("58_5mwb3")
+shader_parameter/vignette_strength = 0.2000000095
+shader_parameter/chromatic_aberration = 0.0010000000475
+shader_parameter/grain_intensity = 0.010000000475
+
 [node name="battle" type="Node2D" unique_id=748157830]
 material = SubResource("ShaderMaterial_w6haj")
 script = ExtResource("1_dw4jg")
@@ -241,17 +344,10 @@ script = ExtResource("1_dw4jg")
 
 [node name="background" type="TextureRect" parent="ParallaxLayer_Back/CanvasGroup" unique_id=1391961606]
 offset_left = -67.0
-offset_top = -84.0
+offset_top = -180.0
 offset_right = 1993.0
 offset_bottom = 1139.0
 texture = ExtResource("3_htsfl")
-
-[node name="frame" type="TextureRect" parent="." unique_id=355716490]
-modulate = Color(0.7, 0.7, 0.7, 1)
-offset_top = -2.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-texture = ExtResource("25_nt5qs")
 
 [node name="Control" type="Control" parent="." unique_id=395939724]
 layout_mode = 3
@@ -267,28 +363,35 @@ position = Vector2(-3, 5)
 [node name="ParallaxLayer_Mid" type="Parallax2D" parent="Control/player" unique_id=1530676148]
 
 [node name="support" type="Sprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=719946685]
+visible = false
 position = Vector2(343.00003, 703.00006)
 scale = Vector2(0.255, 0.255)
 texture = ExtResource("4_s5g7e")
 
-[node name="player" type="AnimatedSprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=2097518023]
-material = SubResource("ShaderMaterial_sk5d8")
-position = Vector2(610, 501)
-scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_f0wcl")
+[node name="Maiden" type="AnimatedSprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=290204110]
+material = SubResource("ShaderMaterial_kyo82")
+position = Vector2(522, 422)
+scale = Vector2(0.46, 0.46)
+sprite_frames = SubResource("SpriteFrames_kyo82")
 animation = &"idle"
-offset = Vector2(280, 0)
 
-[node name="pedobear" type="Sprite2D" parent="Control/player/ParallaxLayer_Mid" unique_id=107954568]
-material = SubResource("ShaderMaterial_it1mu")
-position = Vector2(1407, 584)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("7_aacmo")
+[node name="TextureRect" type="TextureRect" parent="Control/player/ParallaxLayer_Mid" unique_id=419368694]
+modulate = Color(0.6747353, 0.5277477, 0.46919143, 1)
+offset_left = -240.0
+offset_top = 172.0
+offset_right = 1808.0
+offset_bottom = 2220.0
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("28_eitkc")
 
-[node name="sweaty" type="TextureRect" parent="Control/player/ParallaxLayer_Mid" unique_id=1104509]
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("20_htsfl")
+[node name="TextureRect2" type="TextureRect" parent="Control/player/ParallaxLayer_Mid" unique_id=161154375]
+modulate = Color(0.46839708, 0.3506114, 0.31292, 1)
+offset_left = 1250.0
+offset_top = 85.0
+offset_right = 3298.0
+offset_bottom = 2133.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_agufw")
 
 [node name="Lin_Lin" type="Sprite2D" parent="Control/player" unique_id=549687724]
 visible = false
@@ -312,7 +415,62 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="ParallaxLayer_semiFront" type="Parallax2D" parent="Control/player" unique_id=1749284905]
+
+[node name="sweaty" type="TextureRect" parent="Control/player/ParallaxLayer_semiFront" unique_id=1104509]
+modulate = Color(0, 0, 0, 1)
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("20_htsfl")
+
+[node name="player" type="AnimatedSprite2D" parent="Control/player/ParallaxLayer_semiFront" unique_id=2097518023]
+material = SubResource("ShaderMaterial_sk5d8")
+position = Vector2(582, 486)
+scale = Vector2(0.48, 0.48)
+sprite_frames = SubResource("SpriteFrames_f0wcl")
+animation = &"idle"
+offset = Vector2(280, 0)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Control/player/ParallaxLayer_semiFront" unique_id=1865454626]
+modulate = Color(1, 1, 1, 0.62352943)
+material = SubResource("CanvasItemMaterial_5mwb3")
+position = Vector2(967, 589.00006)
+rotation = -3.1401174
+scale = Vector2(0.92011964, 1)
+amount = 35
+texture = ExtResource("13_i6nfp")
+speed_scale = 0.05
+visibility_rect = Rect2(-1100, -500, 2200, 1275)
+trail_lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_r75m2")
+
+[node name="pedobear" type="Sprite2D" parent="Control/player/ParallaxLayer_semiFront" unique_id=107954568]
+material = SubResource("ShaderMaterial_it1mu")
+position = Vector2(1460, 547)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("7_aacmo")
+
 [node name="ParallaxLayer_front" type="Parallax2D" parent="Control/player" unique_id=1136594262]
+
+[node name="fog" type="TextureRect" parent="Control/player/ParallaxLayer_front" unique_id=1794373118]
+modulate = Color(0, 0, 0, 0.6862745)
+material = SubResource("ShaderMaterial_5mwb3")
+offset_left = -31.0
+offset_top = -49.000004
+offset_right = 2824.8357
+offset_bottom = 1143.3665
+scale = Vector2(0.68141174, 0.96362984)
+texture = ExtResource("23_htsfl")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="Control/player/ParallaxLayer_front" unique_id=162109189]
+material = SubResource("ShaderMaterial_hjt21")
+offset_left = 1923.9999
+offset_top = 1079.9999
+offset_right = 3846.0
+offset_bottom = 2160.0
+rotation = -3.1410198
+color = Color(0, 0, 0, 0)
 
 [node name="HpBar" parent="Control/player/ParallaxLayer_front" unique_id=1404779165 instance=ExtResource("5_6t8i5")]
 offset_left = 13.999939
@@ -441,7 +599,7 @@ scale = Vector2(0.155, 0.155)
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 67.065)
 offset_transform_scale = Vector2(2.005, 2.005)
-texture = ExtResource("36_6g7go")
+texture = ExtResource("47_eitkc")
 
 [node name="ready_btn" type="TextureButton" parent="Witchcraft_choice/CoolAssBG" unique_id=644836471]
 light_mask = 2
@@ -477,8 +635,7 @@ offset_left = 1491.195
 offset_top = -890.02
 offset_right = 1741.195
 offset_bottom = -640.02
-theme_override_sounds/hover_sound = ExtResource("42_xfub4")
-theme_override_sounds/pressed_sound = ExtResource("43_xfub4")
+theme = ExtResource("43_xfub4")
 texture_normal = ExtResource("16_22sa7")
 texture_pressed = ExtResource("17_aacmo")
 texture_hover = ExtResource("18_rggsl")
@@ -563,8 +720,31 @@ scale = Vector2(1.135, 1.135)
 sprite_frames = SubResource("SpriteFrames_4wl1v")
 animation = &"neutral"
 
+[node name="frame" type="TextureRect" parent="." unique_id=355716490]
+modulate = Color(0.7, 0.7, 0.7, 1)
+material = SubResource("ShaderMaterial_ba8eb")
+offset_top = -2.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("25_nt5qs")
+
 [node name="BattleCamera" type="Camera2D" parent="." unique_id=323262281]
 position = Vector2(962, 538)
+
+[node name="pause_menu" parent="." unique_id=1470966653 instance=ExtResource("51_8qugx")]
+visible = false
+offset_left = 957.0
+offset_top = 525.0
+offset_right = 957.0
+offset_bottom = 525.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=59187625]
+material = SubResource("ShaderMaterial_i6nfp")
+offset_right = 1923.0
+offset_bottom = 1077.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/ready_btn" to="." method="_on_ready_btn_pressed"]
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/cancel_button" to="." method="_on_cancel_button_pressed"]

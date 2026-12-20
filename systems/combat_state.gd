@@ -1,4 +1,4 @@
-extends  Node2D
+extends Node2D
 
 @warning_ignore("unused_signal")
 signal spell_changed(spell_data)
@@ -22,6 +22,17 @@ signal item_used()
 signal item_pressed()
 @warning_ignore("unused_signal")
 signal inventory_closed()
+@warning_ignore("unused_signal")
+signal small_menu_close()
+@warning_ignore("unused_signal")
+signal big_menu_close()
+@warning_ignore("unused_signal")
+signal big_menu_open()
+
+# --- КОНСТАНТЫ ИНИЦИАТИВЫ (НОВОЕ) ---
+const INITIATIVE_PLAYER = 0
+const INITIATIVE_SUPPORT = 1
+const INITIATIVE_ENEMY = 2
 
 var SFXplayer: AudioStreamPlayer
 var oh_shit = preload("res://sfx/shit_happend.mp3")
@@ -50,8 +61,12 @@ var current_debuff = ""
 var stress = "stress_0"
 var stress_damage_mod = 1.0
 
+# --- НОВАЯ СИСТЕМА ИНИЦИАТИВЫ (заменяет initiative и enemy_initiative) ---
+var initiative = INITIATIVE_PLAYER  # 0 = игрок, 1 = Вадим, 2 = враг
+var skip_next_turn = false          # Флаг пропуска хода
+var skip_target = -1                # -1 = никто, 0 = игрок, 1 = Вадим, 2 = враг
+
 var choise_visibility = false
-var enemy_skip_turn = false
 var is_busy = false
 
 var support_abilitie_description = ""
@@ -117,7 +132,15 @@ var supports_database = {
 		"abilities": [Callable(_vadim_stun),Callable(_vadim_pizduly)],
 		"support_stuff":Callable(_vadim_stuff),
 		"sfx": [preload("res://sfx/sliva.ogg"),preload("res://sfx/zhuk.ogg")]
-}}
+	},
+	"Мэйден": { #ДОБАВЬ ЕЙ СВОИ АБИЛКИ !!!!!!!
+		"attack_modificator": 0.45,
+		"element": [2,4],
+		"abilities": [Callable(_vadim_stun),Callable(_vadim_pizduly)],
+		"support_stuff":Callable(_vadim_stuff),
+		"sfx": [preload("res://sfx/sliva.ogg"),preload("res://sfx/zhuk.ogg")]
+	}
+}
 
 var current_support = {}
 
@@ -158,18 +181,18 @@ func _vadim_stuff():
 	mana_player += 1
 
 func _vadim_stun():
-	enemy_skip_turn = true
+	# ИЗМЕНЕНО: теперь использует универсальную систему пропуска хода
+	skip_next_turn = true
+	skip_target = INITIATIVE_ENEMY
 	support_abilitie_description = "вадим склеил сливу, враг пропускает ход"
-	pass
-	
+
 func _vadim_pizduly():
-	hp_player -=10
+	hp_player -= 10
 	support_abilitie_description = "вадим споткнулся о жука и опиздюлился, ты получаешь 10 урона"
-	pass
 
 func recalc_mana_max() -> void:
 	if debuff_turns > 0:
-		mana_player_max = mana_player_max_base * ( 1.0 - mana_debuff_percent)
+		mana_player_max = mana_player_max_base * (1.0 - mana_debuff_percent)
 	else:
 		mana_player_max = mana_player_max_base
 	mana_player = clamp(mana_player, 0, mana_player_max)
@@ -194,13 +217,18 @@ func horror() -> void:
 	recalc_mana_max()
 	debuff_description = "Наложен ужас!"
 
+func smthng() -> void:
+	# ИЗМЕНЕНО: теперь использует универсальную систему пропуска хода
+	skip_next_turn = true
+	skip_target = INITIATIVE_ENEMY
+
 func bleeding() -> void:
 	current_debuff = "bleeding"
 	debuff_description = "Наложено кровотечение!"
 	debuff_turns = 2
-	
+
 func bleeding_stuff():
-	hp_player -= randi_range(10,15)
+	hp_player -= randi_range(10, 15)
 
 func stress_status_changer() -> void:
 	var new_stress = ""
@@ -223,11 +251,11 @@ func stress_status_changer() -> void:
 		new_stress = "stress_0"
 		new_mod = 0.85
 		new_pitch = 1.3
-		
+
 	if stress != new_stress:
 		stress = new_stress
 		stress_damage_mod = new_mod
-		
+
 		SFXplayer.stream = oh_shit
 		SFXplayer.volume_linear = 0.8
 		SFXplayer.pitch_scale = new_pitch
@@ -236,31 +264,36 @@ func stress_status_changer() -> void:
 func bounce_press(button: Control):
 	button.pivot_offset = button.size / 2
 	var tween = button.create_tween()
-	tween.tween_property(button, "scale", Vector2(0.9, 0.9), 0.05)
-	tween.tween_property(button, "scale", Vector2(1.05, 1.05), 0.05).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(button, "scale", Vector2.ONE, 0.05)
+	tween.tween_property(button, "scale", Vector2(0.92, 0.95), 0.04)
+	tween.tween_property(button, "scale", Vector2(1.03, 0.98), 0.04)
+	tween.tween_property(button, "scale", Vector2(0.98, 1.02), 0.04)
+	tween.tween_property(button, "scale", Vector2.ONE, 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-func pop_in(node: Control, duration: float = 0.3):
+func pop_in(node: Control, duration: float = 0.35):
 	node.modulate.a = 0.0
-	node.scale = Vector2(0.8, 0.8)
+	node.scale = Vector2(1.15, 1.15)
+	node.rotation_degrees = -1.5
 	node.visible = true
 	node.pivot_offset = node.size / 2
-	
+
 	var tween = node.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(node, "modulate:a", 1.0, duration)
-	tween.tween_property(node, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	
+	tween.tween_property(node, "modulate:a", 1.0, duration).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "rotation_degrees", 0.0, duration * 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
 func pop_out(node: Control, duration: float = 0.2) -> void:
 	node.pivot_offset = node.size / 2
 	node.visible = true
-	
+
 	var tween = node.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(node, "modulate:a", 0.0, duration)
-	tween.tween_property(node, "scale", Vector2(0.8, 0.8), duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	
+	tween.tween_property(node, "modulate:a", 0.0, duration).set_ease(Tween.EASE_IN)
+	tween.tween_property(node, "scale", Vector2(0.85, 0.85), duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween.tween_property(node, "rotation_degrees", 1.5, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
 	await tween.finished
 	node.visible = false
 	node.scale = Vector2.ONE
 	node.modulate.a = 1.0
+	node.rotation_degrees = 0.0

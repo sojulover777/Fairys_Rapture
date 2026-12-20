@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://cef2hthmvrkj2"]
+
+[ext_resource type="Script" uid="uid://c766qcuvd2trp" path="res://systems/settings_small.gd" id="1_75881"]
+[ext_resource type="Texture2D" uid="uid://dwykm434i805y" path="res://sprites/settings_smal.png" id="1_xey3q"]
+[ext_resource type="FontFile" uid="uid://bvkfxbeanp283" path="res://fonts/18365.ttf" id="2_7ff6j"]
+[ext_resource type="FontFile" uid="uid://phutmm5jf8rm" path="res://fonts/ClickClack.ttf" id="3_wkwvc"]
+[ext_resource type="Texture2D" uid="uid://c0vl2t6mcmjuy" path="res://sprites/gui/generic_button.png" id="4_fxkdk"]
+[ext_resource type="Texture2D" uid="uid://cmqmu4pjaee0y" path="res://sprites/gui/generic_button_p.png" id="5_ufbg2"]
+[ext_resource type="Texture2D" uid="uid://bvdsrw0abe6g3" path="res://sprites/gui/generic_button_h.png" id="6_75881"]
+[ext_resource type="Theme" uid="uid://ckj67pa2sb34k" path="res://sfx/ui_theme.tres" id="9_l6khh"]
+[ext_resource type="Texture2D" uid="uid://kr6porplyi5o" path="res://sprites/gui/new_hp_bg.png" id="9_pbq7g"]
+[ext_resource type="Theme" uid="uid://dkkfb84dd3y8g" path="res://systems/small_text_theme.tres" id="10_m2hpv"]
+
+[node name="settings_small" type="Control" unique_id=773857089]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_75881")
+
+[node name="settings_bg" type="TextureRect" parent="." unique_id=475729328]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 1.0
+offset_right = 700.0
+offset_bottom = 413.0
+texture = ExtResource("1_xey3q")
+
+[node name="Label" type="Label" parent="settings_bg" unique_id=1700426858]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 97.0
+offset_right = 630.0
+offset_bottom = 211.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.21960784)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("2_7ff6j")
+theme_override_font_sizes/font_size = 80
+text = "Пауза"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="close" type="TextureButton" parent="settings_bg" unique_id=1810066200]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 842.0
+offset_right = 618.0
+offset_bottom = 932.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="settings_bg/close" unique_id=126540905]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_wkwvc")
+theme_override_font_sizes/font_size = 35
+text = "Назад"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="settings" type="TextureButton" parent="settings_bg" unique_id=1879124516]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 286.0
+offset_right = 619.0
+offset_bottom = 376.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="settings_bg/settings" unique_id=2096185878]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_wkwvc")
+theme_override_font_sizes/font_size = 35
+text = "Настройки"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="save" type="TextureButton" parent="settings_bg" unique_id=1521594601]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 384.0
+offset_right = 619.0
+offset_bottom = 474.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="settings_bg/save" unique_id=1928433262]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_wkwvc")
+theme_override_font_sizes/font_size = 35
+text = "Сохранить"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="load" type="TextureButton" parent="settings_bg" unique_id=1152032101]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 481.0
+offset_right = 621.0
+offset_bottom = 571.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="settings_bg/load" unique_id=278657984]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_wkwvc")
+theme_override_font_sizes/font_size = 35
+text = "Загрузить"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="main_menu" type="TextureButton" parent="settings_bg" unique_id=1409946248]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 578.0
+offset_right = 623.0
+offset_bottom = 668.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="settings_bg/main_menu" unique_id=1873301002]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_wkwvc")
+theme_override_font_sizes/font_size = 35
+text = "Выйти в меню"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close_game" type="TextureButton" parent="settings_bg" unique_id=614335881]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 676.0
+offset_right = 620.0
+offset_bottom = 766.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="settings_bg/close_game" unique_id=1380287920]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 19.0
+offset_right = 473.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.81960785, 0.63529414, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_wkwvc")
+theme_override_font_sizes/font_size = 35
+text = "Выйти из игры"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="warning_body" type="ColorRect" parent="." unique_id=728314518]
+visible = false
+layout_mode = 0
+offset_left = -2148.0
+offset_top = -1329.0
+offset_right = 2366.0
+offset_bottom = 1703.0
+color = Color(0, 0, 0, 0.45882353)
+
+[node name="ACHTUNG" type="TextureRect" parent="warning_body" unique_id=1582034925]
+layout_mode = 0
+offset_left = 2052.0
+offset_top = 1582.0
+offset_right = 2978.0
+offset_bottom = 2115.0
+texture = ExtResource("9_pbq7g")
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG" unique_id=1722042049]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 190.0
+offset_right = 761.0
+offset_bottom = 318.0
+theme = ExtResource("10_m2hpv")
+theme_override_font_sizes/font_size = 45
+text = "Вы точно хотите выйти ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG/Label" unique_id=2038299036]
+layout_mode = 0
+offset_left = 183.0
+offset_top = -117.0
+offset_right = 410.0
+offset_bottom = -68.0
+theme_override_font_sizes/font_size = 40
+text = "Внимание !"
+
+[node name="YESYESYES" type="TextureButton" parent="warning_body/ACHTUNG" unique_id=1127180096]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 361.0
+offset_right = 435.0
+offset_bottom = 423.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG/YESYESYES" unique_id=1663388401]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 8.0
+offset_right = 162.0
+offset_bottom = 45.0
+theme = ExtResource("10_m2hpv")
+text = "Ага"
+
+[node name="NONONO" type="TextureButton" parent="warning_body/ACHTUNG" unique_id=149242489]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 362.0
+offset_right = 785.0
+offset_bottom = 424.0
+theme = ExtResource("9_l6khh")
+texture_normal = ExtResource("4_fxkdk")
+texture_pressed = ExtResource("5_ufbg2")
+texture_hover = ExtResource("6_75881")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="warning_body/ACHTUNG/NONONO" unique_id=936859794]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 8.0
+offset_right = 162.0
+offset_bottom = 45.0
+theme = ExtResource("10_m2hpv")
+text = "Не-а"
+
+[connection signal="pressed" from="settings_bg/close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="settings_bg/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="settings_bg/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="settings_bg/load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="settings_bg/main_menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="settings_bg/close_game" to="." method="_on_close_game_pressed"]
+[connection signal="pressed" from="warning_body/ACHTUNG/YESYESYES" to="." method="_on_yesyesyes_pressed"]
+[connection signal="pressed" from="warning_body/ACHTUNG/NONONO" to="." method="_on_nonono_pressed"]
