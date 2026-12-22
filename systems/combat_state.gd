@@ -28,6 +28,15 @@ signal small_menu_close()
 signal big_menu_close()
 @warning_ignore("unused_signal")
 signal big_menu_open()
+@warning_ignore("unused_signal")
+signal ready_or_exit_in_witchcraft_menu_pressed()
+@warning_ignore("unused_signal")
+signal magic_minigame_passed()
+@warning_ignore("unused_signal")
+signal inventory_workaround_enable
+@warning_ignore("unused_signal")
+signal inventory_workaround_disable
+
 
 # --- КОНСТАНТЫ ИНИЦИАТИВЫ (НОВОЕ) ---
 const INITIATIVE_PLAYER = 0
@@ -40,8 +49,8 @@ var oh_shit = preload("res://sfx/shit_happend.mp3")
 var turn_number = 0
 var level_player = 1
 var hp_player = 100
-var armor_player = 0.6
-var mana_player = 80
+var armor_player = 0.85
+var mana_player = 100
 var hp_player_max = 100
 var mana_player_max = 100
 var normal_damage = 20
@@ -60,6 +69,7 @@ var mana_debuff_percent = 0.0
 var current_debuff = ""
 var stress = "stress_0"
 var stress_damage_mod = 1.0
+var last_dep = 0
 
 # --- НОВАЯ СИСТЕМА ИНИЦИАТИВЫ (заменяет initiative и enemy_initiative) ---
 var initiative = INITIATIVE_PLAYER  # 0 = игрок, 1 = Вадим, 2 = враг
@@ -68,6 +78,7 @@ var skip_target = -1                # -1 = никто, 0 = игрок, 1 = Ва�
 
 var choise_visibility = false
 var is_busy = false
+var minigame_active = false
 
 var support_abilitie_description = ""
 var debuff_description = ""
@@ -92,11 +103,11 @@ var items_database = {
 var inventory = {}
 
 var enemy_database = {
-	"Педотрамп": {
-		"hp": 160,
-		"max_hp": 160,
+	"Абоминация": {
+		"hp": 135,
+		"max_hp": 135,
 		"attack": 10,
-		"defense": 0.8,
+		"defense": 0.75,
 		"element": [3,4],
 		"abilities": ["horror", "bleeding"],
 		"sprite": "res://sprites/enemies/pedotrump.png"}
@@ -152,13 +163,14 @@ func load_support(support_name: String):
 		print("такого саппорта не существует")
 
 var spell_stats = {
-	"Надрез":  {"damage": 25, "cost": 15},
-	"Догма":   {"damage": 35, "cost": 25},
-	"Клевета": {"damage": 40, "cost": 35},
-	"Вердикт": {"damage": 65, "cost": 50}
+	"Надрез":  {"damage": 18, "cost": 10, "miss_chance": 5},
+	"Догма":   {"damage": 32, "cost": 20, "miss_chance": 12},
+	"Клевета": {"damage": 65, "cost": 40, "miss_chance": 28},
+	"Вердикт": {"damage": 85, "cost": 55, "miss_chance": 3}
 }
 
-func _level_up_all_spells(damage_percent: float = 0.3, cost_percent: float = 0.3):
+
+func _level_up_all_spells(damage_percent: float = 0.15, cost_percent: float = 0.3):
 	for spell_name in spell_stats:
 		var spell = spell_stats[spell_name]
 		spell["damage"] = round(spell["damage"] * (1 + damage_percent))
@@ -181,7 +193,6 @@ func _vadim_stuff():
 	mana_player += 1
 
 func _vadim_stun():
-	# ИЗМЕНЕНО: теперь использует универсальную систему пропуска хода
 	skip_next_turn = true
 	skip_target = INITIATIVE_ENEMY
 	support_abilitie_description = "вадим склеил сливу, враг пропускает ход"
@@ -218,7 +229,6 @@ func horror() -> void:
 	debuff_description = "Наложен ужас!"
 
 func smthng() -> void:
-	# ИЗМЕНЕНО: теперь использует универсальную систему пропуска хода
 	skip_next_turn = true
 	skip_target = INITIATIVE_ENEMY
 
@@ -239,13 +249,13 @@ func stress_status_changer() -> void:
 		new_stress = "stress_4"
 		new_mod = 1.4
 		new_pitch = 1.0
-	elif hp_player <= 60:
+	elif hp_player <= 50:  # было 60
 		new_stress = "stress_3"
 		new_mod = 1.2
 		new_pitch = 1.1
-	elif hp_player < 99:
+	elif hp_player <= 75:  # было 99
 		new_stress = "stress_2"
-		new_mod = 1
+		new_mod = 1.0
 		new_pitch = 1.2
 	else:
 		new_stress = "stress_0"

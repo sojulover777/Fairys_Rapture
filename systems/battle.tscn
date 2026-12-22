@@ -63,6 +63,7 @@
 [ext_resource type="PackedScene" uid="uid://b745g3t3n1q8u" path="res://systems/pause_menu.tscn" id="51_8qugx"]
 [ext_resource type="Shader" uid="uid://3gxa212y6nq6" path="res://systems/pulsationes.gdshader" id="54_k7mox"]
 [ext_resource type="Shader" uid="uid://dgwthcxteqx8q" path="res://systems/vignette.gdshader" id="58_5mwb3"]
+[ext_resource type="PackedScene" uid="uid://clhoi5igftcef" path="res://magic_minigame.tscn" id="64_agufw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w6haj"]
 shader = ExtResource("1_6ke21")
@@ -94,7 +95,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 4.0
 }]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sk5d8"]
@@ -374,6 +375,7 @@ position = Vector2(522, 422)
 scale = Vector2(0.46, 0.46)
 sprite_frames = SubResource("SpriteFrames_kyo82")
 animation = &"idle"
+frame_progress = 0.14754008
 
 [node name="TextureRect" type="TextureRect" parent="Control/player/ParallaxLayer_Mid" unique_id=419368694]
 modulate = Color(0.6747353, 0.5277477, 0.46919143, 1)
@@ -429,6 +431,7 @@ position = Vector2(582, 486)
 scale = Vector2(0.48, 0.48)
 sprite_frames = SubResource("SpriteFrames_f0wcl")
 animation = &"idle"
+frame_progress = 0.78804296
 offset = Vector2(280, 0)
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Control/player/ParallaxLayer_semiFront" unique_id=1865454626]
@@ -480,8 +483,8 @@ offset_bottom = 715.0
 scale = Vector2(0.5, 0.48)
 
 [node name="status_sprite" type="AnimatedSprite2D" parent="Control/player/ParallaxLayer_front/HpBar" unique_id=481953062]
-position = Vector2(842.0002, 506.25)
-scale = Vector2(1.8, 1.8)
+position = Vector2(850.00006, 506.25012)
+scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_xyxtk")
 animation = &"neutral"
 
@@ -745,6 +748,13 @@ offset_right = 1923.0
 offset_bottom = 1077.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="magic_minigame" parent="." unique_id=1864893119 instance=ExtResource("64_agufw")]
+visible = false
+offset_left = 876.0
+offset_top = 452.0
+offset_right = 876.0
+offset_bottom = 452.0
 
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/ready_btn" to="." method="_on_ready_btn_pressed"]
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/cancel_button" to="." method="_on_cancel_button_pressed"]

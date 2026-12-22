@@ -170,7 +170,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="status_sprite_enemy" type="AnimatedSprite2D" parent="." unique_id=959595185]
-position = Vector2(827, 481.99997)
-scale = Vector2(1.805, 1.805)
+position = Vector2(842, 484.00003)
+scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_8aa6c")
 animation = &"neutral"

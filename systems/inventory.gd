@@ -6,11 +6,15 @@ extends Control
 @onready var cancel = $Cancel_inventory
 @onready var use = $Use_inventory
 @onready var stats_text = $Stats_bg/Stats_text
+@onready var hidden_hp_bar = $item_bg/HpBar
 
 var item_buttons = []
 var selected_id = ""
 
 func _ready() -> void:
+	CombatState.inventory_workaround_enable.connect(_enable)
+	CombatState.inventory_workaround_disable.connect(_disable)
+	_disable()
 	_update_items()
 
 
@@ -128,3 +132,11 @@ func _on_use_inventory_pressed() -> void:
 	_use_item(selected_id, 1)
 	_update_items()
 	CombatState.item_used.emit()
+
+func _disable() -> void:
+	if hidden_hp_bar:
+		hidden_hp_bar.set_process(false)
+
+func _enable() -> void:
+	if hidden_hp_bar:
+		hidden_hp_bar.set_process(true)

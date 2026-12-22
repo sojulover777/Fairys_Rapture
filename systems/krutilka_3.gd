@@ -17,6 +17,7 @@ var mods = [
 var counter3 = 0
 
 func _ready() -> void:
+	CombatState.ready_or_exit_in_witchcraft_menu_pressed.connect(_reset)
 	mods_pictures.visible = false
 	mod_description.text = ""
 	
@@ -56,3 +57,11 @@ func _on_right_button_pressed() -> void:
 	if counter3 < 0:
 		counter3 = (mods.size() - 1)
 	_sprite_and_text()
+
+func _reset() -> void:
+	counter3 = 0
+	mods_pictures.visible = false
+	mods_pictures.stop()
+	mod_name.text = ""
+	mod_description.text = ""
+	CombatState.mods_changed.emit(null)

@@ -20,8 +20,10 @@ func _input(event):
 		
 	if event is InputEventKey and event.keycode == KEY_I and event.pressed and not event.echo:
 		if inventory_open:
+			CombatState.inventory_workaround_disable.emit()
 			_close_inventory()
 		else:
+			CombatState.inventory_workaround_enable.emit()
 			_open_inventory()
 
 func _open_inventory():
