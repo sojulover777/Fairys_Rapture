@@ -70,6 +70,7 @@ var current_debuff = ""
 var stress = "stress_0"
 var stress_damage_mod = 1.0
 var last_dep = 0
+var concentration_points = 0.0
 
 # --- НОВАЯ СИСТЕМА ИНИЦИАТИВЫ (заменяет initiative и enemy_initiative) ---
 var initiative = INITIATIVE_PLAYER  # 0 = игрок, 1 = Вадим, 2 = враг
@@ -165,8 +166,8 @@ func load_support(support_name: String):
 var spell_stats = {
 	"Надрез":  {"damage": 18, "cost": 10, "miss_chance": 5},
 	"Догма":   {"damage": 32, "cost": 20, "miss_chance": 12},
-	"Клевета": {"damage": 65, "cost": 40, "miss_chance": 28},
-	"Вердикт": {"damage": 85, "cost": 55, "miss_chance": 3}
+	"Клевета": {"damage": 55, "cost": 40, "miss_chance": 35},
+	"Вердикт": {"damage": 85, "cost": 60, "miss_chance": 3}
 }
 
 

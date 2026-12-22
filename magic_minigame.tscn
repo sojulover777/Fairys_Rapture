@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://clhoi5igftcef"]
 
 [ext_resource type="Script" uid="uid://cx0xqsl883kck" path="res://magic_minigame.gd" id="1_2v2md"]
+[ext_resource type="Texture2D" uid="uid://dda41i25e07yu" path="res://sprites/gui/magic_minigame_bar_low.png" id="2_epf4u"]
+[ext_resource type="Texture2D" uid="uid://n0pwo6yk6rhj" path="res://sprites/gui/magic_minigame_bar_full.png" id="3_lkiqy"]
+[ext_resource type="Script" uid="uid://cvf8jpaev7wa8" path="res://texture_progress_bar.gd" id="4_csrk2"]
+[ext_resource type="Texture2D" uid="uid://fqes5f3cxnur" path="res://sprites/gui/pingaling_1.png" id="5_64wq1"]
+[ext_resource type="Texture2D" uid="uid://djj7mwx5f14d5" path="res://sprites/gui/pingaling_2.png" id="6_fbsby"]
 
 [node name="magic_minigame" type="Control" unique_id=1864893119]
 layout_mode = 3
@@ -12,6 +17,7 @@ grow_vertical = 2
 script = ExtResource("1_2v2md")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1497797488]
+visible = false
 layout_mode = 0
 offset_right = 390.0
 offset_bottom = 27.0
@@ -44,3 +50,49 @@ offset_left = 216.0
 offset_top = -6.0
 offset_right = 219.0
 offset_bottom = 34.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=948537523]
+layout_mode = 0
+offset_left = -276.0
+offset_top = -139.0
+offset_right = 250.0
+offset_bottom = 146.0
+texture_under = ExtResource("2_epf4u")
+texture_progress = ExtResource("3_lkiqy")
+script = ExtResource("4_csrk2")
+
+[node name="ColorRect" type="ColorRect" parent="TextureProgressBar" unique_id=644061765]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 106.0
+offset_right = 315.0
+offset_bottom = 173.0
+color = Color(0.4392157, 0.6156863, 1, 0.22745098)
+
+[node name="ColorRect2" type="ColorRect" parent="TextureProgressBar" unique_id=474250404]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 106.0
+offset_right = 290.0
+offset_bottom = 173.0
+color = Color(1, 0.5411765, 0.47843137, 0.49803922)
+
+[node name="Sprite2D" type="Sprite2D" parent="TextureProgressBar" unique_id=1962277537]
+position = Vector2(233, 142)
+scale = Vector2(0.45454547, 1)
+texture = ExtResource("5_64wq1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="TextureProgressBar" unique_id=1784293937]
+position = Vector2(259.75, 139)
+scale = Vector2(0.4523808, 1.0333334)
+texture = ExtResource("6_fbsby")
+
+[node name="Sprite2D3" type="Sprite2D" parent="TextureProgressBar" unique_id=1269534549]
+position = Vector2(290.75, 138.5)
+scale = Vector2(0.4047619, 1.0416666)
+texture = ExtResource("6_fbsby")
+
+[node name="Sprite2D4" type="Sprite2D" parent="TextureProgressBar" unique_id=632280469]
+position = Vector2(318, 140.99998)
+scale = Vector2(0.45454568, 0.99999994)
+texture = ExtResource("5_64wq1")

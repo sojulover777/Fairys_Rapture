@@ -535,11 +535,20 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="turn_counter" parent="Control/player/ParallaxLayer_front" unique_id=1397050859 instance=ExtResource("8_mhv3b")]
+visible = false
 offset_left = 69.0
 offset_top = 52.00003
 offset_right = 69.0
 offset_bottom = 52.00003
 scale = Vector2(0.475, 0.475)
+
+[node name="magic_minigame" parent="Control/player/ParallaxLayer_front" unique_id=1864893119 instance=ExtResource("64_agufw")]
+visible = false
+offset_left = 972.0
+offset_top = 874.00006
+offset_right = 972.0
+offset_bottom = 874.00006
+scale = Vector2(1.2, 1.2)
 
 [node name="Witchcraft_choice" type="Control" parent="." unique_id=1554822219]
 visible = false
@@ -748,13 +757,6 @@ offset_right = 1923.0
 offset_bottom = 1077.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
-
-[node name="magic_minigame" parent="." unique_id=1864893119 instance=ExtResource("64_agufw")]
-visible = false
-offset_left = 876.0
-offset_top = 452.0
-offset_right = 876.0
-offset_bottom = 452.0
 
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/ready_btn" to="." method="_on_ready_btn_pressed"]
 [connection signal="pressed" from="Witchcraft_choice/CoolAssBG/cancel_button" to="." method="_on_cancel_button_pressed"]

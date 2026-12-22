@@ -26,7 +26,7 @@ extends Node2D
 @onready var parallax_mid = $Control/player/ParallaxLayer_Mid 
 @onready var parallax_front = $Control/player/ParallaxLayer_front 
 @onready var parallax_semifront = $Control/player/ParallaxLayer_semiFront
-@onready var minigame_bar = $magic_minigame
+@onready var minigame_bar = $Control/player/ParallaxLayer_front/magic_minigame
 @onready var hp_bar_ui = $Control/player/ParallaxLayer_front/HpBar
 @onready var hp_bar_enemy_ui = $Control/player/ParallaxLayer_Mid/enemy_hp2
 
@@ -158,6 +158,9 @@ func _ready():
 # --- ОБНОВЛЕНИЕ КАЖДОГО КАДРА ---
 func _process(delta: float) -> void:
 	_update_mouse_parallax(delta)
+	
+	if Input.is_action_pressed("ui_accept") and minigame_bar.visible == true:
+		shake_camera(CombatState.concentration_points * 0.2)
 	
 	CombatState.hp_player = clamp(CombatState.hp_player, 0, CombatState.hp_player_max)
 	CombatState.mana_player = clamp(CombatState.mana_player, 0, CombatState.mana_player_max)
@@ -493,8 +496,7 @@ func _on_ready_btn_pressed() -> void:
 		SFXplayer.stream = no
 		SFXplayer.play()
 		return
-	
-	minigame_bar.visible = true
+	CombatState.pop_in(minigame_bar)
 	minigame_bar.set_process(true)
 	minigame_bar.set_physics_process(true)
 	CombatState.minigame_active = true
@@ -508,7 +510,7 @@ func _on_magic_minigame_passed() -> void:
 		return
 	
 	CombatState.minigame_active = false
-	minigame_bar.visible = false
+	CombatState.pop_out(minigame_bar)
 	minigame_bar.set_process(false)
 	minigame_bar.set_physics_process(false)
 	
@@ -880,7 +882,7 @@ func _on_cancel_button_pressed() -> void:
 	
 	if CombatState.minigame_active:
 		CombatState.minigame_active = false
-		minigame_bar.visible = false
+		CombatState.pop_out(minigame_bar)
 		minigame_bar.set_process(false)
 		minigame_bar.set_physics_process(false)
 	
@@ -898,6 +900,7 @@ func _on_krutilka_pressed():
 
 
 func _exit_battle() -> void:
+	CombatState.mana_player = CombatState.mana_player_max
 	CombatState.choise_visibility = false
 	get_tree().change_scene_to_file("res://game.tscn")
 
